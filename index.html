@@ -372,6 +372,10 @@ table.t th:first-child,table.t td:first-child{text-align:left;padding-left:0}
 table.t td{text-align:right;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
 table.t td:first-child{white-space:normal;min-width:130px}
 table.t tr:last-child td{border-bottom:0}
+table.t tr.lv-g td:first-child{padding-left:16px}
+table.t tr.lv-c td{font-weight:600;background:rgba(255,255,255,.045)}
+table.t tr.lv-b td{font-weight:700;background:rgba(255,255,255,.08);border-top:1px solid var(--rim)}
+table.t tr.lv-n td{font-weight:700;background:rgba(80,200,140,.14)}
 table.t tr.tot td{font-weight:700;border-top:1px solid var(--rim);background:rgba(255,255,255,.04)}
 table.t td .chip{font-size:11px;padding:3px 8px}
 table.t .rk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:7px;background:rgba(255,255,255,.07);font-size:10.5px;font-weight:700;color:var(--mut);margin-right:8px}
@@ -629,7 +633,7 @@ button.av{border:0;cursor:pointer;padding:0;transition:transform .2s,box-shadow 
 'use strict';
 /* Where the numbers come from. 'data.json' = the file next to this page in the same GitHub repository
    (GitHub Pages). To read it from another place use its full https link. */
-var PAGE_VERSION = '23-Nov-2026 · v48';      // shown at the bottom of every page and in the side menu, to check which index.html is live
+var PAGE_VERSION = '30-Nov-2026 · v50';      // shown at the bottom of every page and in the side menu, to check which index.html is live
 var DATA_URL = 'data.json';
 /* The link of the Cloudflare Worker (or of the Apps Script web app) comes from config.json  {"api":"https://....workers.dev"}.
    The page always asks for a user name and password and reads the data from Google after sign-in.
@@ -683,6 +687,8 @@ var FMT = {
   gch: function(v, fin){ return (fin >= 0 ? '▲ ' : '▼ ') + nf1.format(Math.abs(v) * 100) + '%'; },
   crc: function(v, fin){ return (fin >= 0 ? '▲ ' : '▼ ') + nf1.format(Math.abs(v)) + ' Cr'; },
   cr:  function(v){ return nf1.format(v); },
+  cr2: function(v){ return nf2.format(v); },
+  def: function(v){ return v < 0 ? '(' + nf2.format(-v) + ')' : nf2.format(v); },
   t2:  function(v){ return nf1.format(v); },
   n0:  function(v){ return nf0.format(Math.round(v)); },
   tnc: function(v, fin){ return (fin >= 0 ? '▲ ' : '▼ ') + nf1.format(Math.abs(v)) + ' TON'; },
@@ -1124,7 +1130,7 @@ function extViews(M){
   } else pins2.push({k:'up', t:'No pending delivery for this filter.'});
   var pending = {title:'Pending Delivery  ·  as of ' + pa, sub:'ORDERED BUT NOT YET DELIVERED' + fsub, cmp:'Open sales orders (Invoice Status “To Invoice”)  ·  Value in Crore', info:'Orders up to ' + pa,
     asof:pa, tot:r4(tot), ton:r2(ton), orders:cnt(ords), dists:cnt(dists), avg:tot ? r2(ageW / tot) : null, age:age, bu:pb, dist:tdist, sku:tsku, ins:pins2,
-    foot:'Pending = ordered quantity minus delivered quantity (DELIVERY_ORDER, same Sale Order and Product Code) on approved orders of ' + pa.slice(-4) + ' with Invoice Status “To Invoice”, valued at the order unit price less discount. Age = days from order date to ' + pa + '. Free products excluded. Year and Month filters do not change this view (it is a snapshot of open orders).'};
+    foot:'Pending = ordered quantity minus delivered quantity (DELIVERY_ORDER, same Sale Order and Product Code; a delivery booked under a different code but with the same product name on the same order, such as 20-090 and 20-316, counts against that line) on approved orders of ' + pa.slice(-4) + ' with Invoice Status “To Invoice”, valued at the order unit price less discount. Age = days from order date to ' + pa + '. Free products excluded. Year and Month filters do not change this view (it is a snapshot of open orders).'};
   return {overview:overview, bu:bu, region:region, products:products, pending:pending};
 }
 /* ---------- Budget vs Order / Delivery / Collection ---------- */
@@ -1133,7 +1139,7 @@ function budgetView(M){
   var pO = period('O', false), pD = period('D', false), pC = period('C', false), P = pO.P, b = pO.b, Pn = span(pO.pl, Y);
   var base = {title:'Budget vs Actual  ·  ' + Pn, sub:'SALES BUDGET  ·  ORDER · DELIVERY · COLLECTION' + (F.cat || budSeg() ? '  ·  FILTER: ' + [budSeg(), F.cat].filter(Boolean).join(' · ') : ''), cmp:'Achievement = actual ÷ budget  ·  Value in Crore', info:'', period:Pn, year:Y};
   var has = false; if (B && B.ym) for (var z = 0; z < B.ym.length; z++) if (2000 + ((B.ym[z] / 12) | 0) === Y) { has = true; break; }
-  if (R.scope) { base.none = true; base.msg = 'The sales budget is set for the whole company, not per business unit, region or area, so this page is shown only to users with full access.'; return base; }
+  if (R.scope) { base.none = true; base.scope = true; base.msg = 'The sales budget is set for the whole company, not per business unit, region or area, so this page is shown only to users with full access.'; return base; }
   if (!has) { base.none = true; base.msg = B && B.ym && B.ym.length ? 'There is no budget for ' + Y + ' in the data. Add the ' + Y + ' budget Sheet to the Sources tab, then update the data.' : 'No budget has been loaded yet. Add the budget Google Sheets to the Sources tab of the Admin Sheet, then run Dashboard → Update data now.'; return base; }
   // budget is per product, so customer filters cannot apply here; product category does
   var allC = new Uint8Array(R.cust.length); allC.fill(1);
@@ -1177,6 +1183,56 @@ function budgetView(M){
     return rows;
   }
   var segs = table(X.seg, function(s){ return X.sSeg[s]; }), cats = table(X.cat, function(s){ return X.sCat[s]; }), grps = table(X.grp, function(s){ return X.sGrp[s]; });
+  /* Budget vs delivery by product group, laid out like the Excel report: business unit → category → SKU group, then the totals.
+     Forecast on today = the budget of the days that have passed (working days only) = months before today in full + this month × working days passed ÷ working days in the month.
+     Deficit = forecast − delivery (in brackets: delivery is ahead). Last year = delivery on the same dates; growth is like-for-like. */
+  function prodTable(){
+    var nS = R.sku.length, ids = {}, combos = [], skuCombo = [], s, m, i;
+    for (s = 0; s < nS; s++) {
+      skuCombo[s] = -1; if (X.sSeg[s] < 0 || X.sGrp[s] < 0) continue;
+      var bu = X.seg[X.sSeg[s]]; if (bu === 'Wood Lacquer') bu = 'Thinner';                 // Wood Lacquer belongs to the Thinner business unit in this report
+      var cat = X.sCat[s] > -1 ? X.cat[X.sCat[s]] : '(No category)', key = bu + '|' + cat + '|' + X.sGrp[s];
+      if (ids[key] == null) { ids[key] = combos.length; combos.push({bu:bu, cat:cat, g:X.sGrp[s]}); }
+      skuCombo[s] = ids[key];
+    }
+    var n = combos.length, frac = [];
+    for (m = 1; m <= 12; m++) {
+      frac[m] = 0; if (!P[m]) continue;
+      var ms = dnum(new Date(Y, m - 1, 1)), me = dnum(new Date(Y, m, 0)), wt = 0, we = 0;
+      for (var d2 = ms; d2 <= me; d2++) if (isWork(d2)) { wt++; if (d2 <= dLast) we++; }
+      frac[m] = dLast >= me ? 1 : (dLast < ms ? 0 : (wt > 0 ? we / wt : 1));
+    }
+    var bb = new Float64Array(n), bf = new Float64Array(n), bt = new Float64Array(n);
+    for (i = 0; i < B.ym.length; i++) {
+      if (2000 + ((B.ym[i] / 12) | 0) !== Y) continue;
+      s = B.s[i]; if (BM.sOn && !BM.s[s]) continue;
+      m = B.ym[i] % 12 + 1; if (!P[m]) continue;
+      var k = skuCombo[s]; if (k < 0) continue;
+      var v = B.v[i] / CRD; bb[k] += v; bf[k] += v * frac[m]; bt[k] += B.t[i] / 1000;
+    }
+    var ka = function(ix, c, sk){ return sk > -1 ? skuCombo[sk] : -1; };
+    var Dg = roll('D', pD, ka, n, 'a', Ms), Dt = roll('D', pD, ka, n, 't', Ms);
+    var V = []; for (i = 0; i < n; i++) V.push([bb[i], bf[i], Dg.cy[i], Dg.py[i], Dg.lc[i], bt[i], Dt.cy[i]]);
+    var mk = function(name, lvl, list){
+      var t = [0, 0, 0, 0, 0, 0, 0]; list.forEach(function(q){ for (var j = 0; j < 7; j++) t[j] += V[q][j]; });
+      return {n:name, lvl:lvl, b:r4(t[0]), d:r4(t[2]), ach:r4(ach(t[2], t[0])), f:r4(t[1]), def:r4(t[1] - t[2]), py:r4(t[3]), g:r4(gr(t[4], t[3])), bt:r2(t[5]), dt:r2(t[6]), ta:r4(ach(t[6], t[5]))};
+    };
+    var act = []; for (i = 0; i < n; i++) if (V[i][0] > 0 || V[i][2] > 0) act.push(i);
+    var buOrder = []; X.seg.forEach(function(x){ var y = x === 'Wood Lacquer' ? 'Thinner' : x; if (buOrder.indexOf(y) < 0) buOrder.push(y); });
+    var rows = [];
+    buOrder.forEach(function(bu){
+      var inBu = act.filter(function(q){ return combos[q].bu === bu; }); if (!inBu.length) return;
+      var cats = []; inBu.forEach(function(q){ if (cats.indexOf(combos[q].cat) < 0) cats.push(combos[q].cat); }); cats.sort();
+      cats.forEach(function(cat){
+        var inCat = inBu.filter(function(q){ return combos[q].cat === cat; }).sort(function(x, y){ return combos[x].g - combos[y].g; });
+        inCat.forEach(function(q){ rows.push(mk(X.grp[combos[q].g], 'g', [q])); });
+        if (inCat.length > 1) rows.push(mk(cat, 'c', inCat));
+      });
+      rows.push(mk(bu + ' BU', 'b', inBu));
+    });
+    if (rows.length) rows.unshift(mk('National Total', 'n', act));
+    return {rows:rows, py:Y - 1, cut:!!pD.cut};
+  }
   var lab = function(x){ return x.b > 0 ? nf2.format(x.da * 100) + '% of budget' : 'no budget'; };
   var behind = grps.filter(function(x){ return x.gap < -1e-4; }).sort(function(x, y){ return x.gap - y.gap; }).slice(0, 6).map(function(x){ return {n:x.n, v:x.gap, p:lab(x)}; });
   var ahead = grps.filter(function(x){ return x.gap > 1e-4; }).sort(function(x, y){ return y.gap - x.gap; }).slice(0, 6).map(function(x){ return {n:x.n, v:x.gap, p:lab(x)}; });
@@ -1200,6 +1256,7 @@ function budgetView(M){
   base.days = {left:wLeft, total:wTot, hol:hLeft, closed:closed, end:endTxt, last:last ? fdate(last) : '', off:offTxt};
   base.bud = r4(bud); base.budFull = r4(bT.full); base.frac = frac; base.kpis = kpis; base.banner = notes.join('  ');
   base.mon = {budget:monB, order:monA(O), delivery:monA(D), collection:BC.on ? monA(C) : null};
+  base.prod = prodTable();
   base.segs = segs; base.cats = cats; base.behind = behind; base.ahead = ahead; base.ins = ins;
   base.ton = {b:r2(bTon), o:r2(oTon), oa:r4(ach(oTon, bTon)), d:r2(dTon), da:r4(ach(dTon, bTon))};
   base.info = 'Budget ' + Y + ': ' + nf1.format(bsum(one, 1, 'v').mon.reduce(function(a, v){ return a + v; }, 0)) + ' Cr for the year';
@@ -1520,14 +1577,28 @@ function tableHTML(cols, rows, tot){
       case 'ach': return '<td class="' + (v == null ? '' : (v >= 1 ? 'hi' : (v >= .9 ? 'mid' : 'lo'))) + '">' + (v == null ? '–' : num(v, 'pc0')) + '</td>';
       case 'rem': return '<td class="' + (v == null ? '' : (v <= 0 ? 'hi' : '')) + '">' + (v == null ? '–' : (v <= 0 ? 'Achieved' : nf1.format(v))) + '</td>';
       case 'rr': return '<td class="' + (v == null ? '' : (v <= 0 ? 'hi' : 'mid')) + '">' + (v == null ? '–' : (v <= 0 ? '–' : nf2.format(v))) + '</td>';
+      case 'def': return '<td class="' + (v == null ? '' : (v > 0.00005 ? 'lo' : (v < 0 ? 'hi' : ''))) + '">' + (v == null ? '–' : num(v, 'def')) + '</td>';
+      case 'gp': return '<td class="' + (v == null ? '' : (v >= 0 ? 'hi' : 'lo')) + '">' + (v == null ? '–' : (v >= 0 ? '+' : '−') + nf1.format(Math.abs(v) * 100) + '%') + '</td>';
       case 'gap': return '<td class="' + (v == null ? '' : (v >= 0 ? 'hi' : 'lo')) + '">' + (v == null ? '–' : (v >= 0 ? '+' : '−') + nf1.format(Math.abs(v))) + '</td>';
       case 'txt': return '<td>' + esc(v) + '</td>';
       default: return '<td>' + num(v, c.f) + '</td>';
     }
   }
-  h += rows.map(function(r, i){ return '<tr' + (r._d ? ' class="dr" tabindex="0" title="Show the data behind this row" data-dr="' + (DRL.push(r._d) - 1) + '"' : '') + '>' + cols.map(function(c){ return cell(c, r, i, false); }).join('') + '</tr>'; }).join('');
+  h += rows.map(function(r, i){ return '<tr' + (r._d ? ' class="dr' + (r.lvl ? ' lv-' + r.lvl : '') + '" tabindex="0" title="Show the data behind this row" data-dr="' + (DRL.push(r._d) - 1) + '"' : (r.lvl ? ' class="lv-' + r.lvl + '"' : '')) + '>' + cols.map(function(c){ return cell(c, r, i, false); }).join('') + '</tr>'; }).join('');
   if (tot) h += '<tr class="tot">' + cols.map(function(c){ return cell(c, tot, 0, true); }).join('') + '</tr>';
   return h + '</tbody></table></div>';
+}
+/* Products page: budget vs delivery by product group (data built in budgetView) */
+function prodBudHTML(){
+  var BV = DATA.ext.budget; if (!BV || BV.scope) return '';
+  var ttl = 'Budget vs delivery by product';
+  if (BV.none) return panel(ttl, '<div class="empty">' + esc(BV.msg) + '</div>');
+  var Pr = BV.prod; if (!Pr || !Pr.rows.length) return panel(ttl, '<div class="empty">No budget or delivery for this selection.</div>');
+  var cols = [{h:'Product', k:'n', f:'name'}, {h:'Budget Cr', k:'b', f:'cr2'}, {h:'Delivery Cr', k:'d', f:'cr2'}, {h:'Ach.', k:'ach', f:'ach'}, {h:'Forecast on today Cr', k:'f', f:'cr2'}, {h:'Deficit Cr', k:'def', f:'def'},
+    {h:'Delivery ' + Pr.py + ' Cr', k:'py', f:'cr2'}, {h:'Growth', k:'g', f:'gp'}, {h:'Budget TON', k:'bt', f:'t2'}, {h:'Delivery TON', k:'dt', f:'t2'}, {h:'Ach. TON', k:'ta', f:'ach'}];
+  return panel(ttl, tableHTML(cols, Pr.rows), BV.period + '  ·  Value in Crore') +
+    '<p class="note" data-rise style="padding:0 10px">Forecast on today = the budget for the days that have passed: earlier months in full, this month × working days passed ÷ working days in the month. Deficit = forecast − delivery; in brackets means delivery is ahead of it. ' +
+    'Delivery ' + Pr.py + ' = the same dates last year' + (Pr.cut ? ' (up to the same day of the running month)' : '') + '; growth is like-for-like. Wood Lacquer is counted in the Thinner business unit here. The budget is per product, so the Business Unit, Region, Area, Base and Distributor filters do not apply to this table.</p>';
 }
 function donutHTML(items, center, sub, fmt){
   var tot = items.reduce(function(s, x){ return s + Math.max(0, x.v || 0); }, 0) || 1, acc = 0, gap = items.length > 1 ? .6 : 0;
@@ -1711,7 +1782,7 @@ function renderExt(key){
       '<section class="p2 even">' + panel('Top growth drivers (Cr)', E.up.length ? hbarHTML(E.up, {signed:true, c:'var(--good)'}) : '<div class="empty">Needs previous-year orders to rank growth.</div>', 'SKU groups') +
         panel('Top decliners (Cr)', E.dn.length ? hbarHTML(E.dn, {signed:true, c:'var(--bad)'}) : '<div class="empty">Needs previous-year orders to rank declines.</div>', 'SKU groups') + '</section>' +
       '<section class="p2">' + panel('Product category performance', tableHTML([{h:'Category', k:'n', f:'name', dot:function(r, i){ return PALC[i % PALC.length]; }}, {h:'Order Cr', k:'v', f:'cr'}, {h:'Growth', k:'g', f:'g'}, {h:'TON', k:'ton', f:'t2'}, {h:'Share', k:'sh', f:'pc'}], E.cats)) +
-        panel('Product insights', hlHTML(E.ins)) + '</section>' +
+        panel('Product insights', hlHTML(E.ins)) + '</section>' + prodBudHTML() +
       '<p class="note" data-rise style="padding:0 10px">' + esc(E.foot) + '</p>' + footHTML();
   }
   if (key === 'pending') {

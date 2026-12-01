@@ -130,6 +130,13 @@ The script checks the source Sheets every 5 minutes. When something changed and 
 * Working days come from the **Holidays** tab of the Admin Sheet: column A/B = holiday dates (government and bank holidays), column D = weekly days off (Friday, Saturday). Add next year's holidays when the list is announced. Run **Dashboard → Set up (first time)** once to create the tab; it does not touch the other tabs.
 * The budget is per product. Year, Month, Period and Product Category filters apply; Business Unit, Region, Area, Base, Day and Distributor do not.
 
+### Budget vs delivery by product (Products page)
+
+* On the **Products** page, right under **Product category performance**, the table **Budget vs delivery by product** shows, for every product group: Budget, Delivery, Ach., Forecast on today, Deficit, Delivery of the same dates last year, Growth, and the same in TON (budget, delivery, Ach.).
+* Rows are grouped Business Unit → product category → product group, with **National Total** on top. Wood Lacquer is counted inside the Thinner business unit.
+* **Forecast on today** = the budget for the days that have passed: earlier months in full, the current month × working days passed ÷ working days in the month. **Deficit** = forecast − delivery; a number in brackets means delivery is ahead of the forecast.
+* Growth compares the same dates of last year. The budget is per product, so the Business Unit, Region, Area, Base and Distributor filters do not apply to this table; Month and Year do.
+
 ## Users and passwords
 
 ### Managing users from the dashboard (admins)
