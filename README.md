@@ -202,6 +202,13 @@ After that, every update is one upload:
 
 Safety: a zip can change only `index.html` and `README.md`. `config.json` (your service link) and the `.github` folder are never touched, a zip with unsafe file names or without a real Growth Hub `index.html` is refused, and the red cross in the Actions tab says why. `Code.gs` and `worker.js` are not on GitHub: update those in Google Apps Script and Cloudflare as before.
 
+## Look of the page (v51)
+
+* Solid graphite surfaces with hairlines, no background picture, no glass or glow. Light and dark both follow the system; the sun button switches.
+* One orange accent for the main action and the leading chart series; the other chart colors are muted.
+* Labels are in sentence case. Stat cards show the figure, the growth and what it is compared with.
+* Fonts: IBM Plex Sans and IBM Plex Mono (loaded from Google Fonts; the page falls back to the system font without internet).
+
 ## Notes
 
 * Import the `.xlsx` file; do not copy-paste rows. Pasting can turn product codes such as `08-002` into dates.
