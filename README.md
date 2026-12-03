@@ -216,6 +216,16 @@ After that, every update is one upload:
 
 Safety: a zip can change only `index.html` and `README.md`. `config.json` (your service link) and the `.github` folder are never touched, a zip with unsafe file names or without a real Growth Hub `index.html` is refused, and the red cross in the Actions tab says why. `Code.gs` and `worker.js` are not on GitHub: update those in Google Apps Script and Cloudflare as before.
 
+## Print, and save the whole page as PDF or JPG (v55)
+
+Two buttons sit at the top right of every page, next to the light/dark button:
+
+* **Print** (printer icon) prints the page as paper wants it: no menu or buttons, light colours whatever the screen shows, and the cards are not cut in half where it can be avoided. In the print window choose a printer or *Save as PDF*; *Landscape* usually fits best.
+* **Save** (tray icon) offers **Save as PDF** and **Save as JPG**. Both save the **whole page exactly as the screen shows it**: menu, filters (with the values you picked), every card and chart, from the top to the bottom, in the colours of the theme you are using (light or dark). The PDF is one page as long as the page itself and holds the same picture as the JPG, so text in it cannot be selected or searched; use Print → Save as PDF when you need selectable text. Files are named like `Samuda_Growth_Hub_order_2026-12-04.pdf`.
+* The picture is made in your browser; nothing is sent anywhere. It also loads the page's own font (IBM Plex) from Google Fonts once; if that is not reachable it uses a plain font instead.
+* Very long pages are saved a little smaller (the picture is never wider than 2 x the screen and never more than about 16,000 pixels tall).
+* If a browser cannot make the picture it says so; Print → Save as PDF always works.
+
 ## Download as CSV, Excel or PDF
 
 * Open the data behind any number (click a card, ring or chart bar). At the top there are three buttons: **CSV**, **Excel** and **PDF**.

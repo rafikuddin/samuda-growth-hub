@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Samuda Growth Hub</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.workers.dev https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,6 +109,12 @@ button{font:inherit;color:inherit}
 .stage{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:16px;min-width:0}
 .bar-top{position:sticky;top:0;z-index:7;display:flex;align-items:center;gap:12px;border-radius:0;border-width:0 0 1px 0;background:var(--bg);box-shadow:none;padding:12px 0;min-height:64px}
 .bar-top .tt{flex:1 1 0;min-width:0}
+.xp{position:relative;flex:none}
+.xpm{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:200px;padding:4px;border-radius:12px;border:1px solid var(--line2);background:var(--card);box-shadow:var(--sh-pop)}
+.xpm button{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:400 13px var(--f-body);cursor:pointer;text-align:left}
+.xpm button:hover,.xpm button:focus-visible{background:var(--hover);outline:0}
+.xpm small{margin-left:auto;font-size:12px;color:var(--faint)}
+.ib.busy{opacity:.5;pointer-events:none}
 .bar-top h1{margin:0;font:500 clamp(18px,1.6vw,20px)/24px var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar-top p{margin:2px 0 0;font-size:13px;line-height:16px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar-top p b{color:var(--mut);font-weight:400}
@@ -500,7 +506,7 @@ table.t tr.lv-n:hover td,table.t tr.lv-b:hover td{filter:brightness(1.06)}
   .mi{height:44px;font-size:15px}
   .p2.even{grid-template-columns:minmax(0,1fr)}
   .bar-top{padding:12px 0}
-  .bar-top .ib{display:none} .bar-top .ib.mnu{display:grid}
+  .bar-top .ib{display:none} .bar-top .ib.mnu{display:grid} .bar-top .xp .ib{display:grid}
 }
 @media (max-width:760px){
   .panels{grid-template-columns:minmax(0,1fr)}
@@ -516,6 +522,23 @@ table.t tr.lv-n:hover td,table.t tr.lv-b:hover td{filter:brightness(1.06)}
   .mt{margin:0 40px}
 }
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:900px){.bar-top #prn{display:none}}
+/* print: the page without menu and buttons, in the light colours (paper) */
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:10mm}
+  body{background:#fff!important}
+  .app{display:block}
+  .side,.scrim,.ov,.search,#thm,#prn,.xp,#cta,#avb,.av,.mnu,.frs,.ftg,.msp,.tip,.toast{display:none!important}
+  .wrap{padding:0}
+  .stage{max-width:none}
+  .bar-top{position:static}
+  .fbar,.fbar:not(.open){display:flex!important}
+  .fbar:not(.open) .fl,.fbar:not(.open) .frs{display:flex}
+  .tile,.ic,.banner,tr,.srow,.mrow,.hr,.bar-top,.fbar,.foot{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  .glass,.fbar{box-shadow:none!important;backdrop-filter:none!important}
+}
 button.av{border:0;cursor:pointer;padding:0;transition:box-shadow .15s var(--ease)} button.av:hover{box-shadow:inset 0 0 0 1px var(--line2),0 0 0 3px var(--hover)}
 .dlg.usd{width:min(640px,100%)}
 .ush{display:flex;align-items:center;gap:12px;padding-right:40px} .ush .av{width:44px;height:44px;font-size:16px} .ush b{display:block;font:500 16px/20px var(--f-display)} .ush small{display:block;font-size:12px;color:var(--faint)}
@@ -639,7 +662,7 @@ button.av{border:0;cursor:pointer;padding:0;transition:box-shadow .15s var(--eas
 'use strict';
 /* Where the numbers come from. 'data.json' = the file next to this page in the same GitHub repository
    (GitHub Pages). To read it from another place use its full https link. */
-var PAGE_VERSION = '03-Dec-2026 · v54b';      // shown at the bottom of every page and in the side menu, to check which index.html is live
+var PAGE_VERSION = '04-Dec-2026 · v55';      // shown at the bottom of every page and in the side menu, to check which index.html is live
 var DATA_URL = 'data.json';
 /* The link of the Cloudflare Worker (or of the Apps Script web app) comes from config.json  {"api":"https://....workers.dev"}.
    The page always asks for a user name and password and reads the data from Google after sign-in.
@@ -1479,6 +1502,9 @@ function headHTML(D){
   return '<header class="bar-top glass" data-rise><button class="ib mnu" id="mnu" type="button" aria-label="Open menu" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="tt"><h1>' + cl(D.title) + '</h1><p><b>' + cl(sc(D.sub)) + '</b>&nbsp;&nbsp;·&nbsp;&nbsp;' + cl(D.cmp) + '</p></div>' +
     '<button class="search" id="srch" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search…</span><kbd>Ctrl K</kbd></button>' +
     '<button class="ib" id="thm" type="button" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button>' +
+    '<button class="ib tl" id="prn" type="button" title="Print this page" aria-label="Print this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z"/></svg></button>' +
+    '<div class="xp"><button class="ib tl" id="xpb" type="button" title="Save this page as PDF or JPG" aria-label="Save this page as PDF or JPG" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg></button>' +
+    '<div class="xpm" id="xpm" role="menu" hidden><button type="button" role="menuitem" data-x="pdf">Save as PDF<small>whole page</small></button><button type="button" role="menuitem" data-x="jpg">Save as JPG<small>whole page</small></button></div></div>' +
     '<button class="cta" id="cta" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20.5 4v4.8h-4.8"/></svg><span>Update data</span></button>' +
     (AUTH && TOKEN ? '<button class="av" id="avb" type="button" title="' + esc((USER || 'Account') + (ADMIN ? ' · account and users' : ' · account')) + '" aria-label="Account' + (ADMIN ? ' and users' : '') + '">' + esc(initials(USER)) + '</button>' : '<span class="av" title="Samuda Spec-Chem Limited">SC</span>') + '</header>' + filterHTML();
 }
@@ -2123,6 +2149,7 @@ function wireView(){
   q('#mnu', openNav);
   q('#avb', openUs);
   q('#thm', toggleTheme);
+  wirePage();
   $$('[data-go]', stage).forEach(function(b){
     var go = function(){ show(b.dataset.go); try { if (location.hash !== '#' + b.dataset.go) location.hash = b.dataset.go; } catch(e){} window.scrollTo(0, 0); };
     b.addEventListener('click', go);
@@ -3058,6 +3085,115 @@ document.addEventListener('keydown', function(e){
 var LST = 'samuda-growth-hub-theme';
 function applyTheme(t){ if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); }
 try { applyTheme(localStorage.getItem(LST)); } catch(e){}
+/* ---------- print, and save the whole page as PDF or JPG ---------- */
+var PGT, PGBUSY = false;
+window.addEventListener('beforeprint', function(){ PGT = document.documentElement.getAttribute('data-theme'); document.documentElement.setAttribute('data-theme', 'light'); });
+window.addEventListener('afterprint', function(){ if (PGT == null) document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', PGT); });
+function pgMenu(on){ var m = $('#xpm', stage), b = $('#xpb', stage); if (!m) return; m.hidden = !on; if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+function wirePage(){
+  var pr = $('#prn', stage), b = $('#xpb', stage), m = $('#xpm', stage);
+  if (pr) pr.addEventListener('click', function(){ pgMenu(false); try { window.print(); } catch(e){} });
+  if (!b || !m) return;
+  b.addEventListener('click', function(e){ e.stopPropagation(); pgMenu(m.hidden); if (!m.hidden) { var f = $('button', m); if (f) f.focus(); } });
+  m.addEventListener('keydown', function(e){
+    var it = $$('button', m), i = it.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); it[(i + 1) % it.length].focus(); } else if (e.key === 'ArrowUp') { e.preventDefault(); it[(i + it.length - 1) % it.length].focus(); }
+    else if (e.key === 'Escape') { e.stopPropagation(); pgMenu(false); b.focus(); }
+  });
+  $$('button', m).forEach(function(x){ x.addEventListener('click', function(){ pgMenu(false); pgExport(x.dataset.x); }); });
+}
+document.addEventListener('click', function(e){ var m = $('#xpm', stage); if (m && !m.hidden && !e.target.closest('.xp')) pgMenu(false); });
+function pgB64(buf){ var u = new Uint8Array(buf), s = '', n = 0x8000; for (var i = 0; i < u.length; i += n) s += String.fromCharCode.apply(null, u.subarray(i, i + n)); return btoa(s); }
+/* the page's own fonts, as data: URLs, so that the picture is set in IBM Plex and not in a stand-in (without them the picture is still made, in a plain font) */
+function pgFonts(){
+  if (pgFonts.p) return pgFonts.p;
+  var lk = document.querySelector('link[href*="fonts.googleapis.com"]');
+  pgFonts.p = (lk ? fetch(lk.href).then(function(r){ return r.ok ? r.text() : ''; }) : Promise.resolve('')).then(function(css){
+    var re = /\/\*\s*([\w-]+)\s*\*\/\s*(@font-face\s*\{[^}]*\})/g, m, jobs = [];
+    while ((m = re.exec(css))) {
+      if (m[1] !== 'latin') continue;
+      (function(block){
+        var u = /url\(([^)]+)\)/.exec(block); if (!u) return;
+        jobs.push(fetch(u[1].replace(/['"]/g, '')).then(function(r){ return r.arrayBuffer(); }).then(function(buf){ return block.replace(u[0], 'url(data:font/woff2;base64,' + pgB64(buf) + ')'); }).catch(function(){ return ''; }));
+      })(m[2]);
+    }
+    return Promise.all(jobs).then(function(a){ return a.join('\n'); });
+  }).catch(function(){ return ''; });
+  return pgFonts.p;
+}
+/* a copy of the page as the screen shows it (menu, filters, cards, charts), set in a picture of its own */
+function pgSvg(fonts){
+  var app = $('#app'), W = document.documentElement.clientWidth, H = Math.ceil(Math.max(app.offsetHeight, app.scrollHeight)), cl = app.cloneNode(true);
+  $$('.search,#thm,#prn,.xp,#cta,#avb,.av,.mnu,.frs,.ftg,.msp,.tip,.sobs,#navx,.scrim', cl).forEach(function(e){ if (e.parentNode) e.parentNode.removeChild(e); });
+  $$('.fbar', cl).forEach(function(e){ e.classList.add('open'); });
+  $$('[data-count]', cl).forEach(function(e){ var f = FMT[e.dataset.f], v = parseFloat(e.dataset.count); if (f && isFinite(v)) e.textContent = f(v, v); });
+  $$('[data-line]', cl).forEach(function(e){ e.style.strokeDasharray = ''; });
+  cl.style.minHeight = H + 'px';
+  var th = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  var css = $$('style').map(function(e){ return e.textContent; }).join('\n').replace(/\]\]>/g, ']] >');
+  var xml = new XMLSerializer().serializeToString(cl).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '');
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" data-theme="' + th + '"><style><![CDATA[' + (fonts || '') + '\n' + css + '\n*{animation:none!important;transition:none!important}]]></style>' +
+    '<foreignObject x="0" y="0" width="' + W + '" height="' + H + '"><div xmlns="http://www.w3.org/1999/xhtml" style="margin:0;width:' + W + 'px;height:' + H + 'px;overflow:hidden;color:var(--ink);font:14px/20px var(--f-body);-webkit-font-smoothing:antialiased;background:var(--bg)">' + xml + '</div></foreignObject></svg>';
+  return {svg:svg, w:W, h:H};
+}
+function pgCanvas(o){
+  return new Promise(function(res, rej){
+    var sc = 2; while (sc > 0.5 && (o.w * sc * o.h * sc > 60e6 || o.h * sc > 16000)) sc -= 0.25;
+    var rd = new FileReader();
+    rd.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        setTimeout(function(){          // give the embedded fonts a moment to settle
+          try {
+            var c = document.createElement('canvas'); c.width = Math.round(o.w * sc); c.height = Math.round(o.h * sc);
+            var x = c.getContext('2d'); x.fillStyle = getComputedStyle(document.body).backgroundColor || '#fff'; x.fillRect(0, 0, c.width, c.height);
+            x.drawImage(im, 0, 0, c.width, c.height); res(c);
+          } catch(e){ rej(e); }
+        }, 250);
+      };
+      im.onerror = function(){ rej(new Error('picture')); };
+      im.src = rd.result;
+    };
+    rd.onerror = function(){ rej(new Error('read')); };
+    rd.readAsDataURL(new Blob([o.svg], {type:'image/svg+xml;charset=utf-8'}));
+  });
+}
+/* one-page PDF that holds the JPEG: the page is as big as the screen was */
+function pgPdf(jpg, pw, ph, w, h, title){
+  var k = Math.min(1, 14000 / Math.max(pw, ph)), W = (pw * k).toFixed(2), H = (ph * k).toFixed(2), enc = new TextEncoder(), parts = [], len = 0, off = [];
+  var put = function(x){ var u = typeof x === 'string' ? enc.encode(x) : x; parts.push(u); len += u.length; };
+  var obj = function(n, body){ off[n] = len; put(n + ' 0 obj\n' + body + '\nendobj\n'); };
+  put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+  off[4] = len; put('4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + w + ' /Height ' + h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>\nstream\n'); put(jpg); put('\nendstream\nendobj\n');
+  var cs = 'q ' + W + ' 0 0 ' + H + ' 0 0 cm /Im0 Do Q';
+  obj(5, '<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream');
+  obj(6, '<< /Title (' + String(title).replace(/[^\x20-\x7E]/g, '').replace(/([()\\])/g, '\\$1') + ') /Producer (Samuda Growth Hub) >>');
+  var xr = len, t = 'xref\n0 7\n0000000000 65535 f \n';
+  for (var i = 1; i <= 6; i++) t += ('0000000000' + off[i]).slice(-10) + ' 00000 n \n';
+  put(t + 'trailer\n<< /Size 7 /Root 1 0 R /Info 6 0 R >>\nstartxref\n' + xr + '\n%%EOF\n');
+  var out = new Uint8Array(len), p = 0; parts.forEach(function(u){ out.set(u, p); p += u.length; });
+  return new Blob([out], {type:'application/pdf'});
+}
+function pgExport(kind){
+  if (PGBUSY) return; PGBUSY = true;
+  var b = $('#xpb', stage); if (b) b.classList.add('busy');
+  toast('Preparing the ' + (kind === 'pdf' ? 'PDF' : 'JPG') + '…');
+  var d = new Date(), z = function(n){ return (n < 10 ? '0' : '') + n; };
+  var base = 'Samuda_Growth_Hub_' + String(current || 'page').replace(/[^A-Za-z0-9]+/g, '_') + '_' + d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+  pgFonts().then(function(f){ var o = pgSvg(f); return pgCanvas(o).then(function(c){ return {c:c, o:o}; }); }).then(function(r){
+    return new Promise(function(res, rej){
+      r.c.toBlob(function(bl){ if (!bl) return rej(new Error('jpeg')); res({bl:bl, w:r.c.width, h:r.c.height, o:r.o}); }, 'image/jpeg', 0.92);
+    });
+  }).then(function(r){
+    if (kind !== 'pdf') { exSave(r.bl, base + '.jpg'); return; }
+    return new Promise(function(res){ var fr = new FileReader(); fr.onload = function(){ res(new Uint8Array(fr.result)); }; fr.readAsArrayBuffer(r.bl); }).then(function(u8){
+      exSave(pgPdf(u8, r.o.w * 0.75, r.o.h * 0.75, r.w, r.h, 'Samuda Growth Hub ' + (current || '')), base + '.pdf');
+    });
+  }).then(function(){ toast('Saved'); }).catch(function(){ toast('This browser could not save the page as a picture. Use Print instead and choose Save as PDF.'); }).then(function(){ PGBUSY = false; var b2 = $('#xpb', stage); if (b2) b2.classList.remove('busy'); });
+}
 function toggleTheme(){
   var cur = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'), nx = cur === 'light' ? 'dark' : 'light';
   applyTheme(nx); try { localStorage.setItem(LST, nx); } catch(e){}
