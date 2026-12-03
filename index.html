@@ -292,22 +292,35 @@ body.locked .app{visibility:hidden}
 .fl select:hover{border-color:var(--faint)}
 .fl select.on{border-color:var(--accent2);color:var(--ink)}
 .fl select option,.fl select optgroup{background:var(--card);color:var(--ink)}
-.cb{position:relative}
-.cbb{width:100%;height:36px;padding:0 28px 0 12px;border-radius:8px;border:1px solid var(--line2);background-color:var(--raise);color:var(--ink);font:400 13px var(--f-body);cursor:pointer;text-align:left;
+.ms{position:relative}
+.msb{width:100%;height:36px;padding:0 28px 0 12px;border-radius:8px;border:1px solid var(--line2);background-color:var(--raise);color:var(--ink);font:400 13px var(--f-body);cursor:pointer;text-align:left;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238a857e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;transition:border-color .15s var(--ease)}
-.cbb:hover{border-color:var(--faint)}
-.cbb.on{border-color:var(--accent2);color:var(--ink)}
-.cbb em{font-style:normal;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cbp{position:absolute;left:0;top:calc(100% + 4px);z-index:20;width:max(100%,344px);padding:8px;border-radius:12px;border:1px solid var(--line2);background:var(--card);box-shadow:var(--sh-pop)}
-.cbp input{width:100%;height:36px;border:1px solid var(--line2);border-radius:8px;background:var(--raise);color:var(--ink);padding:0 12px;font:400 13px var(--f-body)}
-.cbp input:focus{outline:0;border-color:var(--accent2);box-shadow:0 0 0 3px var(--focus)}
-.cbp ul{position:relative;list-style:none;margin:8px 0 0;padding:0;max-height:304px;overflow-y:auto}
-.cbp li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 12px;border-radius:6px;font-size:13px;color:var(--ink);cursor:pointer}
-.cbp li small{flex:none;font-size:12px;color:var(--faint)}
-.cbp li:hover{background:var(--hover)}
-.cbp li[aria-selected="true"]{background:var(--raise2);color:var(--ink)}
-.cbp li.more{color:var(--faint);font-style:normal;cursor:default;background:none}
-@media (max-width:480px){.cb{position:static}.cbp{left:12px;right:12px;width:auto;top:calc(100% + 4px)}}
+.msb:hover{border-color:var(--faint)}
+.msb.on{border-color:var(--accent2);color:var(--ink)}
+.msb em{font-style:normal;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msp{position:absolute;left:0;top:calc(100% + 4px);z-index:20;width:max(100%,280px);padding:8px;border-radius:12px;border:1px solid var(--line2);background:var(--card);box-shadow:var(--sh-pop)}
+.ms.wide .msp{width:max(100%,344px)}
+.msq{width:100%;height:36px;border:1px solid var(--line2);border-radius:8px;background:var(--raise);color:var(--ink);padding:0 12px;font:400 13px var(--f-body);margin-bottom:4px}
+.msq:focus{outline:0;border-color:var(--accent2);box-shadow:0 0 0 3px var(--focus)}
+.msa{display:flex;align-items:center;gap:4px;padding:4px 0}
+.msa button{height:28px;padding:0 8px;border:0;border-radius:6px;background:none;color:var(--ink);font:500 12px var(--f-body);cursor:pointer}
+.msa button:hover{background:var(--hover)}
+.msa .msn{margin-left:auto;font-size:12px;color:var(--faint)}
+.msl{position:relative;list-style:none;margin:0;padding:0;max-height:272px;overflow-y:auto}
+.msl li{display:flex;align-items:center;gap:8px;padding:8px;border-radius:6px;font-size:13px;color:var(--ink);cursor:pointer}
+.msl li b{flex:1;min-width:0;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msl li small{flex:none;font-size:12px;color:var(--faint)}
+.msl li:hover{background:var(--hover)}
+.msl li.act{background:var(--raise2)}
+.msl li.more{color:var(--faint);cursor:default;background:none}
+.msl .ck{flex:none;width:16px;height:16px;border-radius:4px;border:1px solid var(--faint);background:var(--raise) center/12px no-repeat}
+.msl li[aria-selected="true"] .ck{border-color:var(--accent);background-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.4 2.4 4.6-5' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.msl li.more .ck{display:none}
+.msd{display:flex;justify-content:flex-end;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.msdone{height:32px;padding:0 16px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font:500 13px var(--f-body);cursor:pointer}
+.msdone:hover{filter:brightness(1.08)}
+.msb:focus-visible,.msa button:focus-visible,.msdone:focus-visible{outline:0;box-shadow:0 0 0 3px var(--focus)}
+@media (max-width:480px){.ms{position:static}.msp,.ms.wide .msp{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));top:auto;width:auto;z-index:60}.msl{max-height:min(272px,38dvh)}}
 .dlg.drill{width:min(1180px,100%);height:calc(100dvh - 40px);overflow:hidden;gap:12px}
 .drbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px}
 .drbar .fl{flex:0 1 232px} .drbar .fl.wide{flex:1 1 224px}
@@ -626,7 +639,7 @@ button.av{border:0;cursor:pointer;padding:0;transition:box-shadow .15s var(--eas
 'use strict';
 /* Where the numbers come from. 'data.json' = the file next to this page in the same GitHub repository
    (GitHub Pages). To read it from another place use its full https link. */
-var PAGE_VERSION = '03-Dec-2026 · v53';      // shown at the bottom of every page and in the side menu, to check which index.html is live
+var PAGE_VERSION = '03-Dec-2026 · v54';      // shown at the bottom of every page and in the side menu, to check which index.html is live
 var DATA_URL = 'data.json';
 /* The link of the Cloudflare Worker (or of the Apps Script web app) comes from config.json  {"api":"https://....workers.dev"}.
    The page always asks for a user name and password and reads the data from Google after sign-in.
@@ -719,15 +732,21 @@ var MONS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','D
 var CRD = 1e7;
 var RAW = null, IX = null;
 var F = {year:null, month:'auto', span:'ytd', day:'', bu:'', reg:'', ter:'', base:'', dist:'', cat:''};   // month: 'auto' or '1'..'12'; span: 'ytd' (January to that month) or 'mtd' (that month only)
+/* every filter except Year and Period takes several values: they are kept in one string, joined with SEP ('' = All) */
+var SEP = '\u001f';
+function selA(v){ return v ? String(v).split(SEP) : []; }
+function selS(v){ var a = selA(v); if (!a.length) return null; var o = {}; a.forEach(function(x){ o[x] = 1; }); return o; }
+function selTxt(v){ return selA(v).join(', '); }
+function numList(a, lo, hi){ var o = {}; (a || []).forEach(function(x){ x = +x; if (x === Math.floor(x) && x >= lo && x <= hi) o[x] = 1; }); return Object.keys(o).map(Number).sort(function(p, q){ return p - q; }); }
 var LSF = 'samuda-growth-hub-filters';
 try { var sf = JSON.parse(localStorage.getItem(LSF)); if (sf && typeof sf === 'object') for (var fk in F) if (sf[fk] != null) F[fk] = sf[fk]; } catch(e){}
 (function(){      // filters saved by an older version of the page
   var m = String(F.month);
   if (m.indexOf('ytd-') === 0) { F.month = m.slice(4); F.span = 'ytd'; } else if (m.indexOf('m-') === 0) { F.month = m.slice(2); F.span = 'mtd'; }
-  if (F.month !== 'auto' && !(+F.month >= 1 && +F.month <= 12)) F.month = 'auto'; else if (F.month !== 'auto') F.month = String(+F.month);
+  if (F.month !== 'auto') { var mm = numList(String(F.month).split(SEP), 1, 12); F.month = mm.length ? mm.join(SEP) : 'auto'; }
   if (F.span !== 'mtd') F.span = 'ytd';
-  if (F.day !== '' && !(+F.day >= 1 && +F.day <= 31)) F.day = ''; else if (F.day !== '') F.day = String(+F.day);
-  F.base = String(F.base || '');
+  F.day = F.day === '' || F.day == null ? '' : numList(String(F.day).split(SEP), 1, 31).join(SEP);
+  ['bu', 'reg', 'ter', 'base', 'dist', 'cat'].forEach(function(k){ F[k] = String(F[k] || ''); });
 })();
 function saveF(){ try { localStorage.setItem(LSF, JSON.stringify(F)); } catch(e){} }
 function validRaw(d){ try { return !!d && d.v >= 5 && (d.O.a.length > 0 || !!d.scope) && d.cust.length > 0 && d.sku.length > 0 && !!d.meta.order; } catch(e){ return false; } }
@@ -774,49 +793,71 @@ function prep(R){
 }
 
 /* ---------- filters ---------- */
-/* A business unit that exists only as a product line (Wood Lacquer): no distributor belongs to it, so it filters by product (SKU_SEGMENT) instead of by customer. */
-function prodBU(){
-  if (!F.bu || IX.seg.indexOf(F.bu) < 0) return false;
-  if (!IX.cbuSet) { IX.cbuSet = {}; IX.R.cust.forEach(function(c){ if (c[6]) IX.cbuSet[c[2]] = 1; }); }
-  return !IX.cbuSet[F.bu];
+/* A business unit that exists only as a product line (Wood Lacquer): no distributor belongs to it, so it filters by product (SKU_SEGMENT) instead of by customer.
+   Business Unit can hold several values: customer business units (Adhesive, DOP, Thinner) and product lines side by side.
+   - only customer BUs: the distributors of those BUs
+   - only product lines: all distributors, products of those lines
+   - both: the distributors of the customer BUs plus the products of the product lines (a row counts if either holds) */
+function initCbu(){ if (!IX.cbuSet) { IX.cbuSet = {}; IX.R.cust.forEach(function(c){ if (c[6]) IX.cbuSet[c[2]] = 1; }); } return IX.cbuSet; }
+function buParts(){
+  var cb = initCbu(), cu = [], pr = [];
+  selA(F.bu).forEach(function(b){ if (IX.seg.indexOf(b) > -1 && !cb[b]) pr.push(b); else cu.push(b); });
+  return {cu:cu, pr:pr};
 }
-function pfn(){ return F.cat && prodBU() ? 'Product category and the ' + F.bu + ' business unit' : (prodBU() ? 'The ' + F.bu + ' business unit (a product line)' : 'Product category'); }
+function prodBU(){ var p = buParts(); return p.pr.length > 0 && !p.cu.length; }
+function pfn(){ var p = buParts(), t = p.pr.join(', '), u = p.pr.length > 1 ? ' business units' : ' business unit'; return F.cat && prodBU() ? 'Product category and the ' + t + u : (prodBU() ? 'The ' + t + u + ' (' + (p.pr.length > 1 ? 'product lines' : 'a product line') + ')' : 'Product category'); }
 /* Budget page: the budget is per product, so Business Unit there means the product line (SKU_SEGMENT: Adhesive, DOP, Thinner, Wood Lacquer) */
-function budSeg(){ return F.bu && IX.seg.indexOf(F.bu) > -1 ? F.bu : ''; }
+function budSeg(){ return selA(F.bu).filter(function(b){ return IX.seg.indexOf(b) > -1; }).join(SEP); }
 function budMask(M){
-  var sg = budSeg(), X = IX; if (!sg) return {s:M.s, sOn:M.sOn};
-  var s = new Uint8Array(M.s.length); for (var j = 0; j < s.length; j++) s[j] = M.s[j] && X.seg[X.sSeg[j]] === sg ? 1 : 0;
+  var sg = selS(budSeg()), X = IX; if (!sg) return {s:M.s, sOn:M.sOn};
+  var s = new Uint8Array(M.s.length); for (var j = 0; j < s.length; j++) s[j] = M.s[j] && sg[X.seg[X.sSeg[j]]] ? 1 : 0;
   return {s:s, sOn:true};
 }
-/* Budget page, collection: it is booked per distributor, so a Business Unit that distributors belong to (Adhesive, DOP, Thinner) filters it by those distributors;
+/* Budget page, collection: it is booked per distributor, so Business Units that distributors belong to (Adhesive, DOP, Thinner) filter it by those distributors;
    a product line without distributors (Wood Lacquer) and a product category cannot split it */
 function budColl(){
-  var sg = budSeg(); prodBU();
+  var cb = initCbu(), cu = selA(budSeg()).filter(function(b){ return cb[b]; });
   if (F.cat) return {on:false, bu:''};
-  if (!sg) return {on:true, bu:''};
-  return IX.cbuSet[sg] ? {on:true, bu:sg} : {on:false, bu:''};
+  if (!budSeg()) return {on:true, bu:''};
+  return cu.length ? {on:true, bu:cu.join(SEP)} : {on:false, bu:''};
 }
 function budCust(bu){
-  var R = IX.R, m = new Uint8Array(R.cust.length);
-  for (var i = 0; i < m.length; i++) m[i] = !bu || (R.cust[i][6] && R.cust[i][2] === bu) ? 1 : 0;
+  var R = IX.R, m = new Uint8Array(R.cust.length), st = selS(bu);
+  for (var i = 0; i < m.length; i++) m[i] = !st || (R.cust[i][6] && st[R.cust[i][2]]) ? 1 : 0;
   return m;
 }
 function masks(){
-  var X = IX, R = X.R, n = R.cust.length, cm = new Uint8Array(n), sm = new Uint8Array(R.sku.length), pBU = prodBU(), cOn = !!((F.bu && !pBU) || F.reg || F.ter || F.base || F.dist);
+  var X = IX, R = X.R, n = R.cust.length, cm = new Uint8Array(n), sm = new Uint8Array(R.sku.length), P = buParts(), pBU = P.pr.length > 0 && !P.cu.length, mix = P.pr.length > 0 && P.cu.length > 0;
+  var sBU = selS(P.cu.join(SEP)), sPr = selS(P.pr.join(SEP)), sReg = selS(F.reg), sTer = selS(F.ter), sBase = selS(F.base), sDist = selS(F.dist), sCat = selS(F.cat);
+  var cOn = !!(sBU || sReg || sTer || sBase || sDist), bOn = !!(sReg || sTer || sBase || sDist), ucm = mix ? new Uint8Array(n) : null, um = mix ? new Uint8Array(R.sku.length) : null, dayM = null;
   for (var i = 0; i < n; i++) {
-    var c = R.cust[i], ok = 1;
-    if (cOn) ok = (!F.dist || c[0] === F.dist) && (!F.bu || pBU || (c[6] && c[2] === F.bu)) && (!F.reg || (c[6] && regName(c[3]) === F.reg)) && (!F.ter || (c[6] && c[4] === F.ter)) && (!F.base || (c[6] && c[7] === F.base)) ? 1 : 0;
-    cm[i] = ok;
+    var c = R.cust[i], ok = 1, ub = 1;
+    if (cOn) {
+      ub = !sDist || sDist[c[0]] ? 1 : 0;
+      if (ub && bOn) ub = (!sReg || (c[6] && sReg[regName(c[3])])) && (!sTer || (c[6] && sTer[c[4]])) && (!sBase || (c[6] && sBase[c[7]])) ? 1 : 0;
+      ok = ub && (!sBU || (c[6] && sBU[c[2]])) ? 1 : 0;
+    }
+    cm[i] = ok; if (ucm) ucm[i] = ub;
   }
-  for (var j = 0; j < sm.length; j++) sm[j] = (!F.cat || R.sku[j][4] === F.cat) && (!pBU || X.seg[X.sSeg[j]] === F.bu) ? 1 : 0;
-  return {c:cm, s:sm, cOn:cOn, sOn:!!F.cat || pBU, day:F.day && X.daily ? +F.day : 0, any:cOn || !!F.cat || pBU || !!F.day};
+  for (var j = 0; j < sm.length; j++) { var sg = X.seg[X.sSeg[j]]; sm[j] = (!sCat || sCat[R.sku[j][4]]) && (!pBU || sPr[sg]) ? 1 : 0; if (um) um[j] = sPr[sg] ? 1 : 0; }
+  if (F.day && X.daily) { dayM = new Uint8Array(32); selA(F.day).forEach(function(d){ dayM[+d] = 1; }); }
+  return {c:cm, s:sm, u:um, uc:ucm, cOn:cOn, sOn:!!sCat || pBU, day:dayM || 0, any:cOn || !!sCat || pBU || mix || !!dayM};
 }
-function filterText(){
-  var t = [];
-  if (F.bu) t.push(F.bu + ' BU'); if (F.reg) t.push(F.reg); if (F.ter) t.push(F.ter); if (F.base) t.push(F.base + ' base');
-  if (F.day && IX.daily) t.push('Day ' + F.day);
-  if (F.dist) { var c = IX.R.cust.filter(function(x){ return x[0] === F.dist; })[0]; t.push(c ? c[1] : F.dist); }
-  if (F.cat) t.push(F.cat);
+/* does a fact row (customer c, product s; s = -1 where the table has no product) pass the filters? */
+function rowOk(M, c, s){ if (!M.c[c] && !(M.u && s > -1 && M.u[s] && M.uc[c])) return false; return !(M.sOn && s > -1 && !M.s[s]); }
+function lim(a, n){ return a.length > n ? a.slice(0, n).join(', ') + ' +' + (a.length - n) : a.join(', '); }
+function filterText(short){
+  var t = [], n = short ? 2 : 6, a;
+  if ((a = selA(F.bu)).length) t.push(lim(a, n) + ' BU');
+  if ((a = selA(F.reg)).length) t.push(lim(a, n));
+  if ((a = selA(F.ter)).length) t.push(lim(a, n));
+  if ((a = selA(F.base)).length) t.push(lim(a, n) + ' base');
+  if (IX.daily && (a = selA(F.day)).length) t.push((a.length > 1 ? 'Days ' : 'Day ') + lim(a, n + 2));
+  if ((a = selA(F.dist)).length) {
+    if (!IX.cname) { IX.cname = {}; IX.R.cust.forEach(function(x){ IX.cname[x[0]] = x[1]; }); }
+    t.push(lim(a.map(function(x){ return IX.cname[x] || x; }), n));
+  }
+  if ((a = selA(F.cat)).length) t.push(lim(a, n));
   return t.join('  ·  ');
 }
 
@@ -840,31 +881,36 @@ function pyCovered(k, Y, m){ var f = pd(IX.meta[k].first); return !!f && f <= ne
 function commonTill(Y){ var t = ['O','D','C'].map(function(k){ return autoTill(k, Y); }).filter(function(x){ return x > 0; }); return t.length ? Math.max.apply(null, t) : 12; }
 /* months of the selected period for measure k; growth=true uses the like-for-like start in Auto */
 function period(k, growthView){
-  var Y = F.year, a = 1, b = 12, mtd = F.span === 'mtd';
-  if (F.month === 'auto') {                       // latest full month in the data
+  var Y = F.year, a = 1, b = 12, mtd = F.span === 'mtd', ms = F.month === 'auto' ? [] : numList(selA(F.month), 1, 12);
+  if (F.month === 'auto' || !ms.length) {                       // latest full month in the data
     b = growthView ? autoTill(k, Y) : commonTill(Y);
     if (mtd) a = b; else { a = growthView ? autoFrom(k, Y) : 1; if (b < a) a = 1; }
-  } else { b = +F.month; a = mtd ? b : 1; }       // MTD = that month only, YTD = January to that month
+  } else if (ms.length > 1) { a = ms[0]; b = ms[ms.length - 1]; mtd = false; }      // several months picked: exactly those months
+  else { b = ms[0]; a = mtd ? b : 1; }            // MTD = that month only, YTD = January to that month
   var P = [], L = [];
-  for (var m = 1; m <= 12; m++) { P[m] = m >= a && m <= b && b > 0; L[m] = P[m] && pyCovered(k, Y, m); }
+  for (var m = 1; m <= 12; m++) { P[m] = m >= a && m <= b && b > 0 && (ms.length < 2 || ms.indexOf(m) > -1); L[m] = P[m] && pyCovered(k, Y, m); }
   var pl = [], ll = []; for (m = 1; m <= 12; m++) { if (P[m]) pl.push(m); if (L[m]) ll.push(m); }
   // same-date comparison: when the last month of the period is still running (data to the 15th, say),
   // last year is counted only up to the same day of that month. Needs day-wise data.
   var cut = null, T = IX.R[k], la = pd(IX.meta[k].lastAmt || IX.meta[k].lastAny);
   if (T && T.dom && la && b > 0 && la.getFullYear() === Y && la.getMonth() + 1 === b && la.getDate() < new Date(Y, b, 0).getDate() && L[b] && !F.day) cut = {m:b, day:la.getDate(), la:la};
-  return {P:P, L:L, a:a, b:b, pl:pl, ll:ll, Y:Y, same:pl.length === ll.length, cut:cut};
+  return {P:P, L:L, a:a, b:b, pl:pl, ll:ll, Y:Y, same:pl.length === ll.length, cut:cut, contig:pl.length === b - a + 1};
 }
 function ordinal(n){ var v = n % 100, s = ['th', 'st', 'nd', 'rd']; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
-function span(list, y){ if (!list.length) return ''; var a = MONS[list[0] - 1], b = MONS[list[list.length - 1] - 1]; return (a === b ? a : a + ' – ' + b) + (y ? ' ' + y : ''); }
+function span(list, y){
+  if (!list.length) return ''; var a = MONS[list[0] - 1], b = MONS[list[list.length - 1] - 1];
+  if (list[list.length - 1] - list[0] + 1 !== list.length) return list.map(function(m){ return MONS[m - 1]; }).join(', ') + (y ? ' ' + y : '');      // months that are not in a row
+  return (a === b ? a : a + ' – ' + b) + (y ? ' ' + y : '');
+}
 
 /* ---------- roll-up: one pass over a fact table ---------- */
 function roll(k, pr, keyOf, n, val, M){
-  var T = IX.R[k], ym = T.ym, cc = T.c, ss = T.s, vv = T[val || 'a'], len = ym.length, Y = pr.Y, cut = pr.cut, dom = T.dom, cm = cut ? cut.m : 0, cd = cut ? cut.day : 0, dayF = dom && M.day ? M.day : 0;
+  var T = IX.R[k], ym = T.ym, cc = T.c, ss = T.s, vv = T[val || 'a'], len = ym.length, Y = pr.Y, cut = pr.cut, dom = T.dom, cm = cut ? cut.m : 0, cd = cut ? cut.day : 0, dayF = dom && M.day ? M.day : 0, uu = ss && M.u ? M.u : null;
   var cy = new Float64Array(n), lc = new Float64Array(n), py = new Float64Array(n), mon = new Float64Array(13), pmon = new Float64Array(13);
   var div = val === 't' ? 1000 : CRD / IX.U, useS = !!ss && M.sOn;
   for (var i = 0; i < len; i++) {
-    var c = cc[i]; if (!M.c[c]) continue;
-    if (dayF && dom[i] !== dayF) continue;
+    var c = cc[i]; if (!M.c[c] && !(uu && uu[ss[i]] && M.uc[c])) continue;
+    if (dayF && !dayF[dom[i]]) continue;
     if (useS && !M.s[ss[i]]) continue;
     var y = 2000 + ((ym[i] / 12) | 0), m = ym[i] % 12 + 1, v = vv[i] / div;
     if (y === Y) { mon[m] += v; if (pr.P[m]) { var key = keyOf(i, c, ss ? ss[i] : -1); if (key > -1) { cy[key] += v; if (pr.L[m]) lc[key] += v; } } }
@@ -894,8 +940,8 @@ function growthView(k, M){
   var G = roll(k, pr, isC ? function(i, c){ return X.cIn[c] ? c : -1; } : function(i, c, s){ return X.sGrp[s]; }, nG, 'a', Mx);
   var N = roll(k, pr, function(){ return 0; }, 1, 'a', Mx);
   var gSeg = function(g){ return isC ? R.cust[g][2] : X.seg[X.grpSeg[g]]; };
-  var fb = F.bu || '';                                         // the Business Unit filter
-  var inScope = function(g){ var s = gSeg(g); return s && (s !== 'DOP' || fb === 'DOP'); };
+  var fba = selA(F.bu), fb = fba.join(', ');                   // the Business Unit filter
+  var inScope = function(g){ var s = gSeg(g); return s && (s !== 'DOP' || fba.indexOf('DOP') > -1); };
   var scopeLab = fb ? fb : 'Adhesive & Thinner';
   var natCY = N.cy[0], natLC = N.lc[0], natPY = N.py[0];
   var basisPY = natPY > 0;
@@ -927,14 +973,14 @@ function growthView(k, M){
     var four = ['Adhesive', 'Thinner', 'DOP', 'Trading-HO'], o4 = four.map(segO);
     var nm = {cy:natCY, lc:natLC, py:natPY}; o4.forEach(function(o){ nm.cy -= o.cy; nm.lc -= o.lc; nm.py -= o.py; });
     segs = four.map(function(n, i){ return segRow(n, o4[i], i); }).concat([segRow('Not in CUSTOMER_MASTER', {cy:Math.max(0, nm.cy), lc:Math.max(0, nm.lc), py:Math.max(0, nm.py)}, 4)]);
-    if (fb) { segs = segs.filter(function(r){ return r.n === fb; }); if (!segs.length) segs = [segRow(fb, {cy:0, lc:0, py:0}, 0)]; }
+    if (fb) { segs = segs.filter(function(r){ return fba.indexOf(r.n) > -1; }); if (!segs.length) segs = [segRow(fb, {cy:0, lc:0, py:0}, 0)]; }
   } else {
-    var exRub = !fb || fb === 'Adhesive';
+    var exRub = !fb || fba.indexOf('Adhesive') > -1;
     tiles = [tile(natT, nat), tile(scopeLab.toUpperCase(), at), tile('TOP ' + pct + '% PRODUCTS', tp)].concat(exRub ? [tile('TOP ' + pct + '% · EX RUBBER ADHESIVE', tpx)] : [], [tile('REST ' + rp + '% PRODUCTS', rest)]);
     var adh = segO('Adhesive'), rub = grpSum(function(g){ return X.grpRub[g]; });
     segs = [segRow('Wood Lacquer', segO('Wood Lacquer'), 0), segRow('Thinner', segO('Thinner'), 1), segRow('DOP', segO('DOP'), 2), segRow('Adhesive', adh, 3),
       segRow('Adhesive without Rubber Adhesive', {cy:adh.cy - rub.cy, lc:adh.lc - rub.lc, py:adh.py - rub.py}, 4)];
-    if (fb) segs = segs.filter(function(r){ return r.n === fb || (fb === 'Adhesive' && r.ci === 4); });
+    if (fb) segs = segs.filter(function(r){ return fba.indexOf(r.n) > -1 || (fba.indexOf('Adhesive') > -1 && r.ci === 4); });
   }
   // movers (change on like-for-like months)
   var mov = [];
@@ -977,11 +1023,11 @@ function growthView(k, M){
   ins.push({k:'TOP ' + pct + '% ' + scope.toUpperCase(), t:gt != null ? 'Top ' + pct + '% contributing ' + scope + ' ' + (gt >= 0 ? 'grew' : 'declined') + ' by ' + p0(gt) + ' (' + scopeLab + ').' : 'Top ' + pct + '% contributing ' + scope + ' delivered ' + fcr(tp.cy) + ' Cr (' + scopeLab + ').'});
   ins.push({k:'LONG TAIL · REST ' + rp + '%', t:gR != null ? 'Rest ' + rp + '% ' + scope + ' ' + (gR >= 0 ? 'grew' : 'declined') + ' by ' + p0(gR) + (gR >= 0 ? ', indicating broader based growth.' : ', a weaker tail of ' + scope + '.') : 'Rest ' + rp + '% ' + scope + ' contributed ' + fcr(rest.cy) + ' Cr.'});
   ins.push({k:'FOCUS', t:'Focus on recovering declining ' + (isC ? 'customers' : 'SKUs') + (dec[0] ? ' (largest drag: ' + gname(dec[0][0]) + ', ' + nf1.format(dec[0][1]) + ' Cr)' : '') + ' and sustaining growth momentum in high performing ' + scope + '.'});
-  return {title:'Business Growth Status  ·  ' + (pr.a === 1 && pr.pl.length > 1 ? 'Till ' + MONL[pr.b - 1] + ' ' + Y : pcy),
+  return {title:'Business Growth Status  ·  ' + (pr.a === 1 && pr.pl.length > 1 && pr.contig ? 'Till ' + MONL[pr.b - 1] + ' ' + Y : pcy),
     sub:'ADHESIVE & GLUE DIVISION  ·  ' + lab[3] + (ft ? '  ·  FILTER: ' + ft : ''),
     cmp:'Compared with ' + pyl + '  ·  Value in Crore (1 Cr = 10,000,000 BDT)',
     info:lab[6] + fdate(la || lany) + (k === 'O' && lany > la ? '   ·   rows up to ' + fdate(lany) + ' have no amount' : ''),
-    banner:ban.join('  '), year:Y, pyear:Y - 1, pcy:pcy, ppy:pyl, segh:isC ? 'BUSINESS UNIT' : 'SEGMENT', chart:lab[4], foot:fb ? lab[5].replace(/ Top \/ Rest = customers of the Adhesive & Thinner BUs \(DOP excluded\)\./, ' Top / Rest = customers of the ' + fb + ' BU only (BU filter).').replace(/ The Adhesive & Thinner tiles cover Adhesive, Thinner and Wood Lacquer \(DOP excluded\)\./, ' With the BU filter every tile covers ' + fb + ' only.') : lab[5],
+    banner:ban.join('  '), year:Y, pyear:Y - 1, pcy:pcy, ppy:pyl, segh:isC ? 'BUSINESS UNIT' : 'SEGMENT', chart:lab[4], foot:fb ? lab[5].replace(/ Top \/ Rest = customers of the Adhesive & Thinner BUs \(DOP excluded\)\./, ' Top / Rest = customers of the ' + fb + (fba.length > 1 ? ' BUs' : ' BU') + ' only (BU filter).').replace(/ The Adhesive & Thinner tiles cover Adhesive, Thinner and Wood Lacquer \(DOP excluded\)\./, ' With the BU filter every tile covers ' + fb + ' only.') : lab[5],
     items:scope, view:lab[0], tiles:tiles, segs:segs, mov:mov, mon:mon, ins:ins,
     sel:isC ? [null, function(c){ return X.cIn[c] && inScope(c); }, function(c){ return X.cIn[c] && !!top[c]; }, function(c){ return X.cIn[c] && inScope(c) && !top[c]; }, function(c){ return X.cIn[c] && R.cust[c][2] === 'DOP'; }].slice(0, tiles.length)
               : [null, function(c, s){ var g = X.sGrp[s]; return g > -1 && inScope(g); }, function(c, s){ return !!top[X.sGrp[s]]; }].concat(exRub ? [function(c, s){ var g = X.sGrp[s]; return !!top[g] && !X.grpRub[g]; }] : [], [function(c, s){ var g = X.sGrp[s]; return g > -1 && inScope(g) && !top[g]; }])};
@@ -1108,7 +1154,7 @@ function extViews(M){
   var buckets = [['0–7 days', 0, 7], ['8–15 days', 8, 15], ['16–30 days', 16, 30], ['31–60 days', 31, 60], ['> 60 days', 61, 1e9]], age = buckets.map(function(b2){ return {n:b2[0], v:0}; });
   var pbu = {}, pdist = {}, psku = {};
   PL.forEach(function(l){
-    var c = l[0], s = l[1]; if (!M.c[c] || (M.sOn && !M.s[s])) return;
+    var c = l[0], s = l[1]; if (!rowOk(M, c, s)) return;
     var v = l[4] * U / CRD, t = l[5] / 1000, a = l[3], ck = R.cust[c], bn = ck[6] ? ck[2] : 'Not in master', dn2 = ck[1], sn = R.sku[s][1];
     tot += v; ton += t; ords[l[2]] = 1; dists[c] = 1; ageW += a * v; if (a > 30) old += v;
     for (var bi = 0; bi < buckets.length; bi++) if (a >= buckets[bi][1] && a <= buckets[bi][2]) { age[bi].v += v; break; }
@@ -1138,7 +1184,7 @@ function extViews(M){
 function budgetView(M){
   var X = IX, R = X.R, B = R.B, Y = F.year;
   var pO = period('O', false), pD = period('D', false), pC = period('C', false), P = pO.P, b = pO.b, Pn = span(pO.pl, Y);
-  var base = {title:'Budget vs Actual  ·  ' + Pn, sub:'SALES BUDGET  ·  ORDER · DELIVERY · COLLECTION' + (F.cat || budSeg() ? '  ·  FILTER: ' + [budSeg(), F.cat].filter(Boolean).join(' · ') : ''), cmp:'Achievement = actual ÷ budget  ·  Value in Crore', info:'', period:Pn, year:Y};
+  var base = {title:'Budget vs Actual  ·  ' + Pn, sub:'SALES BUDGET  ·  ORDER · DELIVERY · COLLECTION' + (F.cat || budSeg() ? '  ·  FILTER: ' + [selTxt(budSeg()), selTxt(F.cat)].filter(Boolean).join(' · ') : ''), cmp:'Achievement = actual ÷ budget  ·  Value in Crore', info:'', period:Pn, year:Y};
   var has = false; if (B && B.ym) for (var z = 0; z < B.ym.length; z++) if (2000 + ((B.ym[z] / 12) | 0) === Y) { has = true; break; }
   if (R.scope) { base.none = true; base.scope = true; base.msg = 'The sales budget is set for the whole company, not per business unit, region or area, so this page is shown only to users with full access.'; return base; }
   if (!has) { base.none = true; base.msg = B && B.ym && B.ym.length ? 'There is no budget for ' + Y + ' in the data. Add the ' + Y + ' budget Sheet to the Sources tab, then update the data.' : 'No budget has been loaded yet. Add the budget Google Sheets to the Sources tab of the Admin Sheet, then run Dashboard → Update data now.'; return base; }
@@ -1243,11 +1289,12 @@ function budgetView(M){
   var endTxt = MONL[b - 1] + ' ' + Y;
   notes.push(closed ? 'ℹ  This period has ended (data up to ' + fdate(last) + '), so there are no working days left and no daily required rate.'
     : 'ℹ  Data up to ' + fdate(last) + '  ·  ' + wLeft + ' working day' + (wLeft === 1 ? '' : 's') + ' left to the end of ' + endTxt + ' (' + (offTxt || 'no weekly day off') + (hLeft ? ' and ' + hLeft + ' holiday' + (hLeft === 1 ? '' : 's') : '') + ' not counted).');
-  if (F.reg || F.ter || F.base || F.dist || (F.bu && !budSeg())) notes.push('ℹ  The budget is set per product, so the ' + (budSeg() ? '' : 'Business Unit, ') + 'Region, Area, Base and Distributor filters are not applied on this page.' + (budSeg() ? ' Business Unit here means the product line (' + budSeg() + ').' : ''));
+  var bsx = selA(F.bu).length > selA(budSeg()).length;      // a Business Unit that is not a product line
+  if (F.reg || F.ter || F.base || F.dist || bsx) notes.push('ℹ  The budget is set per product, so the ' + (bsx ? 'Business Unit, ' : '') + 'Region, Area, Base and Distributor filters are not applied on this page.' + (budSeg() ? ' Business Unit here means the product line (' + selTxt(budSeg()) + ').' : ''));
   if (F.day && IX.daily) notes.push('ℹ  The budget is set per month, so the Day filter is not applied on this page.');
   if (F.cat) notes.push('ℹ  Collection is not recorded per product, so it is not shown for one product category.');
-  else if (budSeg() && !BC.on) notes.push('ℹ  Collection is booked per distributor and no distributor belongs to ' + budSeg() + ', so collection is not shown for it.');
-  else if (BC.bu) notes.push('ℹ  Collection is for the distributors of the ' + BC.bu + ' business unit.');
+  else if (budSeg() && !BC.on) notes.push('ℹ  Collection is booked per distributor and no distributor belongs to ' + selTxt(budSeg()) + ', so collection is not shown for it.');
+  else if (BC.bu) notes.push('ℹ  Collection is for the distributors of the ' + selTxt(BC.bu) + ' business unit' + (selA(BC.bu).length > 1 ? 's' : '') + '.');
   var ins = [], pc = function(v){ return nf2.format(v * 100) + '%'; };
   kpis.forEach(function(k){ if (k.ach != null) ins.push({k:k.ach >= 1 ? 'up' : (k.ach >= .9 ? 'warn' : 'down'), l:k.ach >= 1 ? 'ON BUDGET' : 'BELOW BUDGET', t:k.t.charAt(0) + k.t.slice(1).toLowerCase() + ' is ' + pc(k.ach) + ' of budget: ' + nf1.format(k.act) + ' Cr against ' + nf1.format(k.bud) + ' Cr (' + (k.gap >= 0 ? '+' : '−') + nf1.format(Math.abs(k.gap)) + ' Cr).'}); });
   var sg = segs.filter(function(x){ return x.b > 1 && x.da != null; });
@@ -1267,9 +1314,8 @@ function budgetView(M){
 function monthsFor(k, pr, custFn, M){
   var T = IX.R[k], a = new Float64Array(13), div = CRD / IX.U, Y = pr.Y;
   for (var i = 0; i < T.ym.length; i++) {
-    var c = T.c[i]; if (!M.c[c] || !custFn(c)) continue;
-    if (M.day && T.dom && T.dom[i] !== M.day) continue;
-    if (T.s && M.sOn && !M.s[T.s[i]]) continue;
+    var c = T.c[i]; if (!rowOk(M, c, T.s ? T.s[i] : -1) || !custFn(c)) continue;
+    if (M.day && T.dom && !M.day[T.dom[i]]) continue;
     if (2000 + ((T.ym[i] / 12) | 0) === Y) a[T.ym[i] % 12 + 1] += T.a[i] / div;
   }
   var o = []; for (var m = 1; m <= 12; m++) o.push(m <= pr.b ? r4(a[m]) : null); return o;
@@ -1441,101 +1487,162 @@ function headHTML(D){
 /* ---------- filter bar (top of every page) ---------- */
 function opt(v, t, sel){ return '<option value="' + esc(v) + '"' + (String(sel) === String(v) ? ' selected' : '') + '>' + esc(t) + '</option>'; }
 function uniq(a){ var m = {}, o = []; a.forEach(function(x){ if (x && !m[x]) { m[x] = 1; o.push(x); } }); return o.sort(function(p, q){ return p.localeCompare(q); }); }
+/* keep only the picked values that are still in the list (a higher filter changed) */
+function keepIn(v, list){ var st = {}; list.forEach(function(x){ st[x] = 1; }); return selA(v).filter(function(x){ return st[x]; }).join(SEP); }
 function filterLists(){
   var cs = IX.R.cust.filter(function(c, i){ return c[6] && IX.cHas[i]; });   // only distributors that have data
   var L = {bu:uniq(cs.map(function(c){ return c[2]; }).concat(FKEY === 'budget' ? [] : IX.seg.filter(function(g){ return !cs.some(function(c){ return c[2] === g; }); })))};      // plus product lines such as Wood Lacquer
   if (FKEY === 'budget') L.bu = uniq(IX.seg.slice());                                                                                       // the budget is per product: its business units are the product lines
-  var a = cs.filter(function(c){ return !F.bu || prodBU() || c[2] === F.bu; });
+  var P = buParts(), sBU = selS(P.cu.join(SEP));
+  var a = cs.filter(function(c){ return !sBU || P.pr.length || sBU[c[2]]; });                // product lines sell to every distributor
   L.reg = uniq(a.map(function(c){ return regName(c[3]); }));
-  if (F.reg && L.reg.indexOf(F.reg) < 0) F.reg = '';
-  a = a.filter(function(c){ return !F.reg || regName(c[3]) === F.reg; });
+  F.reg = keepIn(F.reg, L.reg); var sR = selS(F.reg);
+  a = a.filter(function(c){ return !sR || sR[regName(c[3])]; });
   L.ter = uniq(a.map(function(c){ return c[4]; }));
-  if (F.ter && L.ter.indexOf(F.ter) < 0) F.ter = '';
-  a = a.filter(function(c){ return !F.ter || c[4] === F.ter; });
+  F.ter = keepIn(F.ter, L.ter); var sT = selS(F.ter);
+  a = a.filter(function(c){ return !sT || sT[c[4]]; });
   L.base = uniq(a.map(function(c){ return c[7]; }));
-  if (F.base && L.base.indexOf(F.base) < 0) F.base = '';
-  a = a.filter(function(c){ return !F.base || c[7] === F.base; });
+  F.base = keepIn(F.base, L.base); var sB = selS(F.base);
+  a = a.filter(function(c){ return !sB || sB[c[7]]; });
   L.dist = a.slice().sort(function(p, q){ return p[1].localeCompare(q[1]); });
-  if (F.dist && !L.dist.some(function(c){ return c[0] === F.dist; })) F.dist = '';
+  F.dist = keepIn(F.dist, L.dist.map(function(c){ return c[0]; }));
   L.cat = uniq(IX.R.sku.map(function(x){ return x[4]; }));
-  if (F.cat && L.cat.indexOf(F.cat) < 0) F.cat = '';
+  F.cat = keepIn(F.cat, L.cat);
   return L;
 }
-function monthOptions(){
+function lastMonth(){
   var last = 0; ['O','D','C'].forEach(function(k){ var d = pd(IX.meta[k].lastAny); if (d) last = Math.max(last, d.getFullYear() > F.year ? 12 : (d.getFullYear() < F.year ? 0 : d.getMonth() + 1)); });
-  last = last || 12;
-  if (F.month !== 'auto' && +F.month > last) F.month = 'auto';
-  var h = opt('auto', 'Auto (latest month)', F.month);
-  for (var m = 1; m <= last; m++) h += opt(String(m), MONL[m - 1], F.month);
+  return last || 12;
+}
+function monthItems(){
+  var last = lastMonth();
+  if (F.month !== 'auto') { var ms = numList(selA(F.month), 1, last); F.month = ms.length ? ms.join(SEP) : 'auto'; }
+  var h = [{v:'auto', t:'Auto (latest month)'}];
+  for (var m = 1; m <= last; m++) h.push({v:String(m), t:MONL[m - 1]});
   return h;
 }
-function dayOptions(){
-  var max = 31; if (F.month !== 'auto') max = new Date(F.year, +F.month, 0).getDate();
-  if (F.day && +F.day > max) F.day = '';
-  var h = opt('', 'All', F.day);
-  for (var d = 1; d <= max; d++) h += opt(String(d), String(d), F.day);
+function dayItems(){
+  var max = 31;
+  if (F.month !== 'auto') { max = 0; numList(selA(F.month), 1, 12).forEach(function(m){ max = Math.max(max, new Date(F.year, m, 0).getDate()); }); max = max || 31; }
+  F.day = numList(selA(F.day), 1, max).join(SEP);
+  var h = []; for (var d = 1; d <= max; d++) h.push({v:String(d), t:String(d)});
   return h;
 }
+/* ---- multi-select dropdown: tick any number of values, Done (or a click outside) applies them ---- */
+var MSD = {};       // id → {label, items:[{v, t, s}], search, wide, month}
+var MS = null;      // the open one: {id, sel:{value:1}, view:[items shown], act:index, q}
+function msLabel(id){
+  var d = MSD[id], cur = selA(F[id]);
+  if (id === 'month') cur = F.month === 'auto' ? ['auto'] : cur;
+  if (!cur.length) return 'All';
+  var nm = {}; d.items.forEach(function(x){ nm[x.v] = x.t; });
+  var t = cur.map(function(v){ return nm[v] || v; });
+  var j = t.join(', ');
+  return t.length === 1 || (t.length < 4 && j.length <= 26) ? j : t[0] + ' +' + (t.length - 1);
+}
+function msOn(id){ return id === 'month' ? F.month !== 'auto' : !!F[id]; }
+function msHTML(id, label, items, o){
+  o = o || {}; MSD[id] = {label:label, items:items, search:!!o.search || (!o.nosearch && items.length > 12), wide:!!o.wide};
+  var tx = msLabel(id), full = id === 'month' && F.month !== 'auto' ? selA(F.month).map(function(m){ return MONL[m - 1]; }).join(', ') : (selA(F[id]).length ? filterTitle(id) : 'All');
+  return '<div class="fl ms' + (o.wide ? ' wide' : '') + '" data-ms="' + id + '"><span>' + label + '</span><button type="button" class="msb' + (msOn(id) ? ' on' : '') + '" aria-haspopup="listbox" aria-expanded="false" title="' + esc(full) + '"><em>' + esc(tx) + '</em></button>' +
+    '<div class="msp" hidden role="dialog" aria-label="' + esc(label) + '">' + (MSD[id].search ? '<input class="msq" type="text" placeholder="Search…" autocomplete="off" spellcheck="false" aria-label="Search ' + esc(label) + '">' : '') +
+    '<div class="msa"><button type="button" data-a="all">Select all</button><button type="button" data-a="clr">' + (id === 'month' ? 'Auto' : 'Clear') + '</button><small class="msn"></small></div>' +
+    '<ul class="msl" role="listbox" aria-multiselectable="true" aria-label="' + esc(label) + '"></ul><div class="msd"><button type="button" class="msdone">Done</button></div></div></div>';
+}
+function filterTitle(id){ var d = MSD[id], nm = {}; d.items.forEach(function(x){ nm[x.v] = x.t; }); return selA(F[id]).map(function(v){ return nm[v] || v; }).join(', '); }
+function msFill(){
+  var m = MS, d = MSD[m.id], tk = (m.q || '').toLowerCase().split(/\s+/).filter(Boolean), CAP = 200, ul = $('.msl', m.el);
+  m.hit = d.items.filter(function(x){ var t = (x.t + ' ' + (x.s || '')).toLowerCase(); return tk.every(function(k){ return t.indexOf(k) > -1; }); });
+  m.view = m.hit.slice(0, CAP); if (m.act >= m.view.length) m.act = Math.max(0, m.view.length - 1);
+  ul.innerHTML = m.view.map(function(x, i){ return '<li role="option" data-i="' + i + '" data-v="' + esc(x.v) + '" aria-selected="' + (!!m.sel[x.v]) + '"' + (i === m.act ? ' class="act"' : '') + '><i class="ck" aria-hidden="true"></i><b>' + esc(x.t) + '</b>' + (x.s ? '<small>' + esc(x.s) + '</small>' : '') + '</li>'; }).join('') +
+    (m.hit.length > CAP ? '<li class="more">' + nf0.format(m.hit.length - CAP) + ' more – keep typing to narrow</li>' : '') + (m.view.length ? '' : '<li class="more">Nothing matches</li>');
+  msCount();
+}
+function msCount(){
+  var m = MS, n = Object.keys(m.sel).length, c = $('.msn', m.el); if (!c) return;
+  c.textContent = m.id === 'month' ? (m.sel.auto ? 'Latest month' : n + ' selected') : (n ? n + ' of ' + nf0.format(MSD[m.id].items.length) + ' selected' : 'All');
+}
+function msOpen(id){
+  if (MS) msClose(true);
+  var el = $('.ms[data-ms="' + id + '"]', stage); if (!el) return;
+  var sel = {}; if (id === 'month') { if (F.month === 'auto') sel.auto = 1; else selA(F.month).forEach(function(v){ sel[v] = 1; }); } else selA(F[id]).forEach(function(v){ sel[v] = 1; });
+  MS = {id:id, el:el, sel:sel, q:'', act:0, view:[], hit:[]};
+  var first = 0; if (!MSD[id].search) MSD[id].items.some(function(x, i){ if (sel[x.v]) { first = i; return true; } });
+  MS.act = first;
+  $('.msp', el).hidden = false; $('.msb', el).setAttribute('aria-expanded', 'true'); msFill();
+  var q = $('.msq', el), touch = false; try { touch = matchMedia('(pointer:coarse)').matches; } catch(e){} if (q) { q.value = ''; if (!touch) q.focus(); } else $('.msl', el).scrollTop = 0;
+  var li = $('.msl li.act', el); if (li) { var ul = $('.msl', el); ul.scrollTop = Math.max(0, li.offsetTop - ul.clientHeight / 2); }
+  if (!q || touch) $('.msb', el).focus();
+}
+/* apply = true keeps the ticks; false (Escape) throws them away */
+function msClose(apply){
+  var m = MS; if (!m) return; MS = null;
+  var id = m.id, d = MSD[id], el = m.el;
+  var p = $('.msp', el); if (p) p.hidden = true; var b = $('.msb', el); if (b) b.setAttribute('aria-expanded', 'false');
+  if (!apply) return;
+  var v;
+  if (id === 'month') v = m.sel.auto || !Object.keys(m.sel).length ? 'auto' : numList(Object.keys(m.sel), 1, 12).join(SEP);
+  else { var picked = d.items.filter(function(x){ return m.sel[x.v]; }); v = picked.length === d.items.length ? '' : picked.map(function(x){ return x.v; }).join(SEP); }
+  if (v === F[id]) return;
+  F[id] = v; applyFilters(id);
+}
+function msToggle(v){
+  var m = MS, id = m.id;
+  if (m.sel[v]) delete m.sel[v]; else { if (id === 'month') { if (v === 'auto') m.sel = {}; else delete m.sel.auto; } m.sel[v] = 1; }
+  if (id === 'month' && !Object.keys(m.sel).length) m.sel.auto = 1;
+  $$('.msl li[data-i]', m.el).forEach(function(li){ li.setAttribute('aria-selected', !!m.sel[m.view[+li.dataset.i].v]); }); msCount();
+}
+function msAll(){ var m = MS; m.hit.forEach(function(x){ if (m.id !== 'month' || x.v !== 'auto') m.sel[x.v] = 1; }); if (m.id === 'month') delete m.sel.auto; msFill(); }
+function msClear(){ var m = MS; m.sel = m.id === 'month' ? {auto:1} : {}; msFill(); }
+function wireMs(){
+  $$('.ms', stage).forEach(function(el){
+    var id = el.dataset.ms, b = $('.msb', el), q = $('.msq', el), ul = $('.msl', el);
+    b.addEventListener('click', function(e){ if (MS && MS.id === id) { if (e.detail === 0) return; msClose(true); } else msOpen(id); });
+    b.addEventListener('keydown', function(e){ if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !(MS && MS.id === id)) { e.preventDefault(); e.stopPropagation(); msOpen(id); } });
+    if (q) q.addEventListener('input', function(){ MS.q = q.value; MS.act = 0; msFill(); });
+    var kd = function(e){
+      if (!MS || MS.id !== id) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault(); if (!MS.view.length) return;
+        MS.act = (MS.act + (e.key === 'ArrowDown' ? 1 : MS.view.length - 1)) % MS.view.length;
+        $$('li[data-i]', ul).forEach(function(li, i){ li.classList.toggle('act', i === MS.act); });
+        var li = $('li.act', ul); if (li) { if (li.offsetTop < ul.scrollTop) ul.scrollTop = li.offsetTop; else if (li.offsetTop + li.offsetHeight > ul.scrollTop + ul.clientHeight) ul.scrollTop = li.offsetTop + li.offsetHeight - ul.clientHeight; }
+      } else if (e.key === 'Enter' || (e.key === ' ' && e.target !== q)) { e.preventDefault(); if (e.target.closest && e.target.closest('.msa,.msd') && e.target.tagName === 'BUTTON') { e.target.click(); return; } if (MS.view[MS.act]) msToggle(MS.view[MS.act].v); }
+      else if (e.key === 'Escape') { e.stopPropagation(); msClose(false); b.focus(); }
+      else if (e.key === 'Tab') msClose(true);
+    };
+    el.addEventListener('keydown', kd);
+    ul.addEventListener('click', function(e){ var li = e.target.closest('li[data-i]'); if (!li) return; MS.act = +li.dataset.i; $$('li[data-i]', ul).forEach(function(x, i){ x.classList.toggle('act', i === MS.act); }); msToggle(MS.view[+li.dataset.i].v); (q || b).focus(); });
+    $('.msa', el).addEventListener('click', function(e){ var a = e.target.closest('button'); if (!a) return; if (a.dataset.a === 'all') msAll(); else msClear(); (q || b).focus(); });
+    $('.msdone', el).addEventListener('click', function(){ msClose(true); });
+  });
+}
+document.addEventListener('mousedown', function(e){ if (MS && !MS.el.contains(e.target)) msClose(true); });
+document.addEventListener('keydown', function(e){ if (MS && e.key === 'Escape') { var b = $('.msb', MS.el); msClose(false); if (b) b.focus(); } });
 function filterHTML(){
   if (!IX) return '';
+  MS = null;
   var L = filterLists(), any = F.bu || F.reg || F.ter || F.base || F.day || F.dist || F.cat || F.month !== 'auto' || F.span !== 'ytd' || F.year !== IX.defYear;
-  var sel = function(id, label, body, wide){ return '<label class="fl' + (wide ? ' wide' : '') + '"><span>' + label + '</span><select data-f="' + id + '"' + (F[id] && id !== 'year' && !(id === 'month' && F.month === 'auto') && !(id === 'span' && F.span === 'ytd') ? ' class="on"' : '') + '>' + body + '</select></label>'; };
-  var all = function(list, cur){ return opt('', 'All', cur) + list.map(function(x){ return opt(x, x, cur); }).join(''); };
-  var ml = (F.span === 'mtd' ? 'MTD ' : 'YTD ') + (F.month === 'auto' ? 'Auto' : MONS[+F.month - 1]);
-  var nAct = [F.bu, F.reg, F.ter, F.base, F.day, F.dist, F.cat].filter(Boolean).length, ft = filterText();
+  var sel = function(id, label, body, dis){ return '<label class="fl"><span>' + label + '</span><select data-f="' + id + '"' + (dis ? ' disabled title="Not used while several months are picked"' : '') + (id === 'year' ? '' : (id === 'span' && F.span === 'ytd' ? '' : ' class="on"')) + '>' + body + '</select></label>'; };
+  var strs = function(list){ return list.map(function(x){ return {v:x, t:x}; }); };
+  var mi = monthItems(), di = IX.daily ? dayItems() : [], multiM = F.month !== 'auto' && selA(F.month).length > 1;
+  var ml = F.month === 'auto' ? (F.span === 'mtd' ? 'MTD ' : 'YTD ') + 'Auto' : multiM ? selA(F.month).map(function(m){ return MONS[m - 1]; }).join(', ') : (F.span === 'mtd' ? 'MTD ' : 'YTD ') + MONS[+F.month - 1];
+  var nAct = [F.bu, F.reg, F.ter, F.base, F.day, F.dist, F.cat].filter(Boolean).length, ft = filterText(true);
   return '<div class="fbar glass' + (FOPEN ? ' open' : '') + '" id="fbar">' +
     '<button class="ftg" id="ftg" type="button" aria-expanded="' + FOPEN + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><b>Filters</b>' +
     (nAct ? '<i>' + nAct + '</i>' : '') + '<span>' + esc(F.year + ' · ' + ml + (ft ? ' · ' + ft.replace(/\s{2,}/g, ' ') : '')) + '</span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
-    sel('year', 'Year', IX.years.map(function(y){ return opt(y, y, F.year); }).join('')) + sel('month', 'Month', monthOptions()) +
-    sel('span', 'Period', opt('ytd', 'YTD (Year to date)', F.span) + opt('mtd', 'MTD (Month to date)', F.span)) +
-    (IX.daily ? sel('day', 'Day', dayOptions()) : '') +
-    sel('bu', 'Business Unit', all(L.bu, F.bu)) + sel('reg', 'Region', all(L.reg, F.reg)) + sel('ter', 'Area', all(L.ter, F.ter)) + (L.base.length ? sel('base', 'Base', all(L.base, F.base)) : '') +
-    cbHTML(L) +
-    sel('cat', 'Product Category', all(L.cat, F.cat)) +
+    sel('year', 'Year', IX.years.map(function(y){ return opt(y, y, F.year); }).join('')) + msHTML('month', 'Month', mi, {nosearch:true}) +
+    sel('span', 'Period', opt('ytd', 'YTD (Year to date)', F.span) + opt('mtd', 'MTD (Month to date)', F.span), multiM) +
+    (IX.daily ? msHTML('day', 'Day', di) : '') +
+    msHTML('bu', 'Business Unit', strs(L.bu)) + msHTML('reg', 'Region', strs(L.reg)) + msHTML('ter', 'Area', strs(L.ter)) + (L.base.length ? msHTML('base', 'Base', strs(L.base)) : '') +
+    msHTML('dist', 'Distributor', L.dist.map(function(c){ return {v:c[0], t:c[1], s:c[0]}; }), {wide:true, search:true}) +
+    msHTML('cat', 'Product Category', strs(L.cat)) +
     '<button class="frs" id="frs" type="button"' + (any ? '' : ' disabled') + '>Reset</button></div>';
 }
-/* searchable Distributor picker */
-var CBL = [], cbItems = [], cbSel = 0;
-function cbHTML(L){
-  CBL = L.dist;
-  var cur = 'All'; if (F.dist) { var c = L.dist.filter(function(x){ return x[0] === F.dist; })[0]; cur = c ? c[1] : F.dist; }
-  return '<div class="fl wide cb" id="cbd"><span>Distributor</span><button type="button" class="cbb' + (F.dist ? ' on' : '') + '" id="cbb" aria-haspopup="listbox" aria-expanded="false" title="' + esc(cur) + '"><em>' + esc(cur) + '</em></button>' +
-    '<div class="cbp" id="cbp" hidden><input id="cbq" type="text" placeholder="Search name or code…" autocomplete="off" spellcheck="false" aria-label="Search distributor"><ul id="cbl" role="listbox"></ul></div></div>';
-}
-function cbFill(q){
-  var tk = (q || '').toLowerCase().split(/\s+/).filter(Boolean), CAP = 150;
-  var hit = CBL.filter(function(c){ var t = (c[1] + ' ' + c[0]).toLowerCase(); return tk.every(function(k){ return t.indexOf(k) > -1; }); });
-  cbItems = (tk.length ? [] : [['', 'All']]).concat(hit.slice(0, CAP));
-  cbSel = 0; if (!tk.length && F.dist) cbItems.some(function(c, i){ if (c[0] === F.dist) { cbSel = i; return true; } });
-  var ul = $('#cbl', stage);
-  ul.innerHTML = cbItems.map(function(c, i){ return '<li role="option" data-i="' + i + '" aria-selected="' + (i === cbSel) + '">' + esc(c[1]) + (c[0] ? '<small>' + esc(c[0]) + '</small>' : '') + '</li>'; }).join('') +
-    (hit.length > CAP ? '<li class="more">' + nf0.format(hit.length - CAP) + ' more – keep typing to narrow</li>' : '') + (cbItems.length ? '' : '<li class="more">No distributor matches</li>');
-  cbShow(ul);
-}
-function cbShow(ul){ var li = $('li[aria-selected="true"]', ul); if (!li) return; var t = li.offsetTop; if (t < ul.scrollTop) ul.scrollTop = t; else if (t + li.offsetHeight > ul.scrollTop + ul.clientHeight) ul.scrollTop = t + li.offsetHeight - ul.clientHeight; }
-function cbOpen(){ var p = $('#cbp', stage); if (!p) return; p.hidden = false; $('#cbb', stage).setAttribute('aria-expanded', 'true'); var q = $('#cbq', stage); q.value = ''; cbFill(''); q.focus(); }
-function cbClose(){ var p = $('#cbp', stage); if (!p || p.hidden) return; p.hidden = true; $('#cbb', stage).setAttribute('aria-expanded', 'false'); }
-function cbPick(v){ F.dist = v; applyFilters(); var b = $('#cbb', stage); if (b) b.focus(); }
-function wireCb(){
-  var b = $('#cbb', stage); if (!b) return;
-  b.addEventListener('click', function(){ if ($('#cbp', stage).hidden) cbOpen(); else cbClose(); });
-  var q = $('#cbq', stage), ul = $('#cbl', stage);
-  q.addEventListener('input', function(){ cbFill(q.value); });
-  q.addEventListener('keydown', function(e){
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault(); if (!cbItems.length) return;
-      cbSel = (cbSel + (e.key === 'ArrowDown' ? 1 : cbItems.length - 1)) % cbItems.length;
-      $$('li[role="option"]', ul).forEach(function(li, i){ li.setAttribute('aria-selected', i === cbSel); }); cbShow(ul);
-    } else if (e.key === 'Enter') { e.preventDefault(); if (cbItems[cbSel]) cbPick(cbItems[cbSel][0]); }
-    else if (e.key === 'Escape') { e.stopPropagation(); cbClose(); b.focus(); }
-  });
-  ul.addEventListener('click', function(e){ var li = e.target.closest('li[data-i]'); if (li) cbPick(cbItems[+li.dataset.i][0]); });
-}
-document.addEventListener('mousedown', function(e){ var d = document.getElementById('cbd'); if (d && !d.contains(e.target)) cbClose(); });
 var FOPEN = false;   // phones: filter panel folded until the Filters button is tapped
 function wireFilters(){
-  wireCb();
-  var tg = $('#ftg', stage); if (tg) tg.addEventListener('click', function(){ FOPEN = !FOPEN; cbClose(); $('#fbar', stage).classList.toggle('open', FOPEN); tg.setAttribute('aria-expanded', FOPEN); });
+  wireMs();
+  var tg = $('#ftg', stage); if (tg) tg.addEventListener('click', function(){ FOPEN = !FOPEN; msClose(true); $('#fbar', stage).classList.toggle('open', FOPEN); tg.setAttribute('aria-expanded', FOPEN); });
   $$('#fbar select', stage).forEach(function(el){ el.addEventListener('change', function(){
     var k = el.dataset.f; F[k] = k === 'year' ? +el.value : el.value;
     applyFilters(k);
@@ -1544,7 +1651,7 @@ function wireFilters(){
 }
 function applyFilters(focus){
   saveF(); DATA = compute();
-  if (ALL.indexOf(current) > -1) { render(current); if (focus) { var e = $('#fbar select[data-f="' + focus + '"]', stage); if (e) e.focus(); } }
+  if (ALL.indexOf(current) > -1) { render(current); if (focus) { var e = $('#fbar .ms[data-ms="' + focus + '"] .msb', stage) || $('#fbar select[data-f="' + focus + '"]', stage); if (e) e.focus(); } }
 }
 
 /* ---------- added views ---------- */
@@ -2310,14 +2417,13 @@ function drillRows(spec){
   if (spec.all) M = {c:X.cIn, s:null, sOn:false, day:0};      // opened from the search box: every distributor and product, the page filters do not apply
   if (spec.bud) { var BM = budMask(M); M = {c:budCust(spec.k === 'C' ? budColl().bu : ''), s:BM.s, sOn:BM.sOn, day:0}; }      // Budget page: customer and day filters do not apply there
   if (spec.k === 'P') {
-    (R.P || []).forEach(function(l){ if (!M.c[l[0]] || (M.sOn && !M.s[l[1]]) || (spec.pred && !spec.pred(l[0], l[1])) || (spec.ordPred && !spec.ordPred(l[2]))) return; out.push({ym:-1, c:l[0], s:l[1], a:l[4] * X.U, t:l[5] / 1000, age:l[3], ord:l[2]}); });
+    (R.P || []).forEach(function(l){ if (!rowOk(M, l[0], l[1]) || (spec.pred && !spec.pred(l[0], l[1])) || (spec.ordPred && !spec.ordPred(l[2]))) return; out.push({ym:-1, c:l[0], s:l[1], a:l[4] * X.U, t:l[5] / 1000, age:l[3], ord:l[2]}); });
     return {rows:out, period:'open orders as of ' + DATA.ext.pending.asof};
   }
   var T = R[spec.k], pr = period(spec.k, !!spec.growth), hs = !!T.s;
   for (var i = 0; i < T.ym.length; i++) {
-    var c = T.c[i]; if (!M.c[c]) continue;
-    if (M.day && T.dom && T.dom[i] !== M.day) continue;
-    var s = hs ? T.s[i] : -1; if (hs && M.sOn && !M.s[s]) continue;
+    var c = T.c[i], s = hs ? T.s[i] : -1; if (!rowOk(M, c, s)) continue;
+    if (M.day && T.dom && !M.day[T.dom[i]]) continue;
     var y = 2000 + ((T.ym[i] / 12) | 0), m = T.ym[i] % 12 + 1; if (y !== pr.Y || !pr.P[m]) continue;
     if (spec.pred && !spec.pred(c, s)) continue;
     out.push({ym:T.ym[i], d:T.d ? T.d[i] : -1, c:c, s:s, a:T.a[i] * X.U, t:hs ? T.t[i] / 1000 : 0});
@@ -2472,14 +2578,14 @@ function openBV(spec){
   var got = bvRows(spec), modes = spec.month ? ['p', 'g', 'c', 's'] : ['p', 'g', 'c', 's', 'm'];
   DS = {spec:spec, bv:true, raw:got.rows, hasC:got.hasC, mode:'p'};
   dr.t.textContent = spec.title;
-  dr.s.textContent = got.period + (F.cat || budSeg() ? '  ·  Filter: ' + [budSeg(), F.cat].filter(Boolean).join(' · ') : '') + '  ·  ' + ({b:'Budget only.', o:'Budget against order.', d:'Budget against delivery.', ot:'Budget TON against order TON.', dt:'Budget TON against delivery TON.'}[spec.show] || 'Budget, order and delivery side by side. Gap = delivery − budget.') + ' Ach. = actual ÷ budget. The budget is set per product, so Region, Area, Base, Distributor and Day filters are not applied; Business Unit means the product line.';
+  dr.s.textContent = got.period + (F.cat || budSeg() ? '  ·  Filter: ' + [selTxt(budSeg()), selTxt(F.cat)].filter(Boolean).join(' · ') : '') + '  ·  ' + ({b:'Budget only.', o:'Budget against order.', d:'Budget against delivery.', ot:'Budget TON against order TON.', dt:'Budget TON against delivery TON.'}[spec.show] || 'Budget, order and delivery side by side. Gap = delivery − budget.') + ' Ach. = actual ÷ budget. The budget is set per product, so Region, Area, Base, Distributor and Day filters are not applied; Business Unit means the product line.';
   dr.m.innerHTML = modes.map(function(m){ return opt(m, BVM[m].n, DS.mode); }).join('');
   dr.q.value = ''; dr.q.placeholder = 'Product, group, category, code…'; bvBuild(); dr.ov.classList.add('on');
 }
 function openDrill(spec){
   if (!IX || !spec) return;
   if (spec.k === 'BV') return openBV(spec);
-  var got = drillRows(spec), ft = spec.all ? '' : spec.bud ? [spec.k === 'C' ? budColl().bu : budSeg(), F.cat].filter(Boolean).join(' · ') : filterText(), modes = drillModes(spec.k);
+  var got = drillRows(spec), ft = spec.all ? '' : spec.bud ? [selTxt(spec.k === 'C' ? budColl().bu : budSeg()), selTxt(F.cat)].filter(Boolean).join(' · ') : filterText(), modes = drillModes(spec.k);
   DS = {spec:spec, rows:got.rows, mode:modes[0]};
   dr.t.textContent = spec.title;
   dr.s.textContent = got.period + (ft ? '  ·  Filter: ' + ft.replace(/\s{2,}/g, ' ') : '') + '  ·  ' + (spec.k === 'P' ? 'Open order lines (ordered, not yet delivered).' : (IX.daily ? 'Daily' : 'Monthly') + ' totals per distributor' + (spec.k === 'C' ? '' : ' and product') + '. Single order lines are not kept in the dashboard.');
