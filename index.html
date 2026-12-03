@@ -639,7 +639,7 @@ button.av{border:0;cursor:pointer;padding:0;transition:box-shadow .15s var(--eas
 'use strict';
 /* Where the numbers come from. 'data.json' = the file next to this page in the same GitHub repository
    (GitHub Pages). To read it from another place use its full https link. */
-var PAGE_VERSION = '03-Dec-2026 · v54';      // shown at the bottom of every page and in the side menu, to check which index.html is live
+var PAGE_VERSION = '03-Dec-2026 · v54b';      // shown at the bottom of every page and in the side menu, to check which index.html is live
 var DATA_URL = 'data.json';
 /* The link of the Cloudflare Worker (or of the Apps Script web app) comes from config.json  {"api":"https://....workers.dev"}.
    The page always asks for a user name and password and reads the data from Google after sign-in.
@@ -1569,7 +1569,7 @@ function msOpen(id){
   MS = {id:id, el:el, sel:sel, q:'', act:0, view:[], hit:[]};
   var first = 0; if (!MSD[id].search) MSD[id].items.some(function(x, i){ if (sel[x.v]) { first = i; return true; } });
   MS.act = first;
-  $('.msp', el).hidden = false; $('.msb', el).setAttribute('aria-expanded', 'true'); msFill();
+  var pp = $('.msp', el); pp.style.left = pp.style.right = ''; pp.hidden = false; $('.msb', el).setAttribute('aria-expanded', 'true'); msFill(); msPlace(pp);
   var q = $('.msq', el), touch = false; try { touch = matchMedia('(pointer:coarse)').matches; } catch(e){} if (q) { q.value = ''; if (!touch) q.focus(); } else $('.msl', el).scrollTop = 0;
   var li = $('.msl li.act', el); if (li) { var ul = $('.msl', el); ul.scrollTop = Math.max(0, li.offsetTop - ul.clientHeight / 2); }
   if (!q || touch) $('.msb', el).focus();
@@ -1585,6 +1585,13 @@ function msClose(apply){
   else { var picked = d.items.filter(function(x){ return m.sel[x.v]; }); v = picked.length === d.items.length ? '' : picked.map(function(x){ return x.v; }).join(SEP); }
   if (v === F[id]) return;
   F[id] = v; applyFilters(id);
+}
+/* keep the list inside the window: a filter at the right end of the bar opens its list towards the left */
+function msPlace(pp){
+  if (window.innerWidth <= 480) return;                         // phones: a sheet at the bottom
+  var r = pp.getBoundingClientRect(), W = document.documentElement.clientWidth, pad = 12;
+  if (r.right > W - pad) { pp.style.left = 'auto'; pp.style.right = '0'; r = pp.getBoundingClientRect(); }
+  if (r.left < pad) { var par = pp.parentNode.getBoundingClientRect(); pp.style.right = 'auto'; pp.style.left = (pad - par.left) + 'px'; }
 }
 function msToggle(v){
   var m = MS, id = m.id;
