@@ -202,6 +202,19 @@ After that, every update is one upload:
 
 Safety: a zip can change only `index.html` and `README.md`. `config.json` (your service link) and the `.github` folder are never touched, a zip with unsafe file names or without a real Growth Hub `index.html` is refused, and the red cross in the Actions tab says why. `Code.gs` and `worker.js` are not on GitHub: update those in Google Apps Script and Cloudflare as before.
 
+## Download as CSV, Excel or PDF
+
+* Open the data behind any number (click a card, ring or chart bar). At the top there are three buttons: **CSV**, **Excel** and **PDF**.
+* All three give the rows exactly as they are shown: the chosen "Show by" view, the search text and the sort order, with a total row.
+* **Excel** (.xlsx) has every row, numbers as real numbers, a frozen header and filters. **PDF** is A4 landscape with a repeated header on each page and page numbers; it holds up to 3,000 rows, so use Excel for bigger lists.
+* Nothing is sent anywhere: the files are built inside the page.
+
+## Search (Ctrl K, or the Search button)
+
+* Type any part of a distributor name or code, a product name or code, a region, a zone / area, a business unit, a base, a product category or an open order number. Several words narrow the result, for example `karnaphuli adhesive`.
+* Click a result (or press Enter): a distributor, region, zone, business unit, base or category sets that filter on the current page (Reset clears it). A product opens its order rows, and an order number opens that order's open lines. Both ignore the page filters.
+* Order numbers are searchable for open (not yet delivered) order lines, because the dashboard does not keep single orders anywhere else.
+
 ## Look of the page (v51)
 
 * Solid graphite surfaces with hairlines, no background picture, no glass or glow. Light and dark both follow the system; the sun button switches.

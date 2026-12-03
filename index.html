@@ -314,6 +314,9 @@ body.locked .app{visibility:hidden}
 .drbar input{width:100%;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:var(--raise);color:var(--ink);font:400 13px var(--f-body)}
 .drbar input:focus{outline:0;border-color:var(--accent2);box-shadow:0 0 0 3px var(--focus)}
 .drbar .btn{height:36px;padding:0 16px;font-size:13px}
+.dlb{display:flex;align-items:center;gap:8px;margin-left:auto}
+.dlb span{font-size:12px;color:var(--faint);margin-right:4px}
+.dlb .btn{padding:0 12px}
 .drsum{font-size:13px;color:var(--mut);padding-bottom:8px;white-space:nowrap} .drsum b{color:var(--ink);font-weight:500}
 .drw{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .drw table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
@@ -334,7 +337,7 @@ table.t tr.dr{cursor:pointer} table.t tr.dr:focus-visible{outline:2px solid var(
 .hb .hr.dr:focus-visible,.rg.dr:focus-visible{outline:2px solid var(--accent2);outline-offset:2px;border-radius:8px}
 .chart.dr-ch .hit{cursor:pointer}
 .drw td.hi{color:var(--good)} .drw td.lo{color:var(--bad)}
-@media (max-width:640px){.dlg.drill{padding:20px 16px 16px}.drsum{white-space:normal;padding-bottom:0;flex:1 1 100%}.drbar .fl{flex:1 1 100%}}
+@media (max-width:640px){.dlb{flex:1 1 100%;margin-left:0}.dlg.drill{padding:20px 16px 16px}.drsum{white-space:normal;padding-bottom:0;flex:1 1 100%}.drbar .fl{flex:1 1 100%}}
 .rc.ach{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05} .rc.ach small{font:400 12px var(--f-body);color:var(--faint);margin-top:2px}
 .rc.mid{color:var(--gold)}
 .rrl{margin-top:8px;font-size:12px;color:var(--faint);line-height:16px} .rrl b{color:var(--ink);font-weight:500} .rrl b.ok{color:var(--good)}
@@ -445,11 +448,16 @@ table.t tr.lv-n:hover td,table.t tr.lv-b:hover td{filter:brightness(1.06)}
 .btn.alt:hover{filter:none;background:var(--raise2)}
 .msg{min-height:20px;font-size:13px;font-weight:500}
 .msg.ok{color:var(--good)} .msg.err{color:var(--bad)}
-.pal{align-self:start;margin-top:12vh;width:min(464px,100%);padding:8px;border-radius:16px}
+.pal{align-self:start;margin-top:10vh;width:min(640px,100%);padding:8px;border-radius:16px}
 .pal input{width:100%;height:44px;border:0;border-radius:8px;background:var(--raise);color:var(--ink);padding:0 16px;font:400 14px var(--f-body)}
 .pal input:focus{outline:0;box-shadow:0 0 0 2px var(--accent2)}
-.pal ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
-.pal li{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;color:var(--mut);cursor:pointer;font-size:14px}
+.pal ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:min(60vh,520px);overflow-y:auto}
+.pal li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 12px;border-radius:8px;color:var(--mut);cursor:pointer;font-size:14px}
+.pal li .pm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.pal li small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.pal li.gh{cursor:default;display:block;padding:12px 12px 4px;font-size:12px;line-height:16px;font-weight:500;color:var(--faint);white-space:normal}
+.pal li.gh em{font-style:normal;font-weight:400;margin-left:8px}
+.pal mark{background:rgba(255,138,95,.28);color:inherit;border-radius:2px;padding:0 1px}
 .pal li[aria-selected="true"]{background:var(--raise2);color:var(--ink)}
 .pal li small{color:var(--faint);font-size:12px}
 
@@ -545,13 +553,13 @@ button.av{border:0;cursor:pointer;padding:0;transition:box-shadow .15s var(--eas
 </div>
 
 <div class="ov" id="ovUpd" role="dialog" aria-modal="true" aria-labelledby="updT"><div class="dlg glass" id="dlg"></div></div>
-<div class="ov" id="ovPal" role="dialog" aria-modal="true" aria-label="Jump to"><div class="pal glass"><input id="palq" type="text" placeholder="Jump to a view…" autocomplete="off" spellcheck="false"><ul id="pall"></ul></div></div>
+<div class="ov" id="ovPal" role="dialog" aria-modal="true" aria-label="Search"><div class="pal glass"><input id="palq" type="text" placeholder="Search distributor, code, region, zone, order no…" autocomplete="off" spellcheck="false"><ul id="pall"></ul></div></div>
 <div class="ov" id="ovDr" role="dialog" aria-modal="true" aria-labelledby="drT"><div class="dlg glass drill">
   <button class="ib x" id="drx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2 id="drT">Data</h2><p class="sub" id="drS"></p>
   <div class="drbar"><label class="fl"><span>Show by</span><select id="drM"></select></label>
     <label class="fl wide"><span>Search</span><input id="drQ" type="search" placeholder="Distributor, product, code…" autocomplete="off" spellcheck="false"></label>
-    <div class="drsum" id="drSum"></div><button class="btn alt" id="drCsv" type="button">Download CSV</button></div>
+    <div class="drsum" id="drSum"></div><div class="dlb" role="group" aria-label="Download"><span>Download</span><button class="btn alt" id="drCsv" type="button" title="Download as CSV">CSV</button><button class="btn alt" id="drXls" type="button" title="Download as Excel">Excel</button><button class="btn alt" id="drPdf" type="button" title="Download as PDF">PDF</button></div></div>
   <div class="drw" id="drW" tabindex="0"></div>
   <div class="drf"><span id="drN"></span><button class="btn alt" id="drMore" type="button">Show more rows</button></div>
 </div></div>
@@ -618,7 +626,7 @@ button.av{border:0;cursor:pointer;padding:0;transition:box-shadow .15s var(--eas
 'use strict';
 /* Where the numbers come from. 'data.json' = the file next to this page in the same GitHub repository
    (GitHub Pages). To read it from another place use its full https link. */
-var PAGE_VERSION = '03-Dec-2026 · v51';      // shown at the bottom of every page and in the side menu, to check which index.html is live
+var PAGE_VERSION = '03-Dec-2026 · v53';      // shown at the bottom of every page and in the side menu, to check which index.html is live
 var DATA_URL = 'data.json';
 /* The link of the Cloudflare Worker (or of the Apps Script web app) comes from config.json  {"api":"https://....workers.dev"}.
    The page always asks for a user name and password and reads the data from Google after sign-in.
@@ -1423,7 +1431,7 @@ function footHTML(){
 function headHTML(D){
   var cl = function(s){ return esc(String(s || '').replace(/\s{2,}/g, ' ')); };
   return '<header class="bar-top glass" data-rise><button class="ib mnu" id="mnu" type="button" aria-label="Open menu" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="tt"><h1>' + cl(D.title) + '</h1><p><b>' + cl(sc(D.sub)) + '</b>&nbsp;&nbsp;·&nbsp;&nbsp;' + cl(D.cmp) + '</p></div>' +
-    '<button class="search" id="srch" type="button" aria-label="Jump to"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Jump to…</span><kbd>Ctrl K</kbd></button>' +
+    '<button class="search" id="srch" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search…</span><kbd>Ctrl K</kbd></button>' +
     '<button class="ib" id="thm" type="button" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button>' +
     '<button class="cta" id="cta" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20.5 4v4.8h-4.8"/></svg><span>Update data</span></button>' +
     (AUTH && TOKEN ? '<button class="av" id="avb" type="button" title="' + esc((USER || 'Account') + (ADMIN ? ' · account and users' : ' · account')) + '" aria-label="Account' + (ADMIN ? ' and users' : '') + '">' + esc(initials(USER)) + '</button>' : '<span class="av" title="Samuda Spec-Chem Limited">SC</span>') + '</header>' + filterHTML();
@@ -2299,9 +2307,10 @@ var dr = {ov:$('#ovDr'), t:$('#drT'), s:$('#drS'), m:$('#drM'), q:$('#drQ'), w:$
 var nfT = new Intl.NumberFormat('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}), nfN = new Intl.NumberFormat('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
 function drillRows(spec){
   var X = IX, R = X.R, M = masks(), out = [];
+  if (spec.all) M = {c:X.cIn, s:null, sOn:false, day:0};      // opened from the search box: every distributor and product, the page filters do not apply
   if (spec.bud) { var BM = budMask(M); M = {c:budCust(spec.k === 'C' ? budColl().bu : ''), s:BM.s, sOn:BM.sOn, day:0}; }      // Budget page: customer and day filters do not apply there
   if (spec.k === 'P') {
-    (R.P || []).forEach(function(l){ if (!M.c[l[0]] || (M.sOn && !M.s[l[1]]) || (spec.pred && !spec.pred(l[0], l[1]))) return; out.push({ym:-1, c:l[0], s:l[1], a:l[4] * X.U, t:l[5] / 1000, age:l[3], ord:l[2]}); });
+    (R.P || []).forEach(function(l){ if (!M.c[l[0]] || (M.sOn && !M.s[l[1]]) || (spec.pred && !spec.pred(l[0], l[1])) || (spec.ordPred && !spec.ordPred(l[2]))) return; out.push({ym:-1, c:l[0], s:l[1], a:l[4] * X.U, t:l[5] / 1000, age:l[3], ord:l[2]}); });
     return {rows:out, period:'open orders as of ' + DATA.ext.pending.asof};
   }
   var T = R[spec.k], pr = period(spec.k, !!spec.growth), hs = !!T.s;
@@ -2470,7 +2479,7 @@ function openBV(spec){
 function openDrill(spec){
   if (!IX || !spec) return;
   if (spec.k === 'BV') return openBV(spec);
-  var got = drillRows(spec), ft = spec.bud ? [spec.k === 'C' ? budColl().bu : budSeg(), F.cat].filter(Boolean).join(' · ') : filterText(), modes = drillModes(spec.k);
+  var got = drillRows(spec), ft = spec.all ? '' : spec.bud ? [spec.k === 'C' ? budColl().bu : budSeg(), F.cat].filter(Boolean).join(' · ') : filterText(), modes = drillModes(spec.k);
   DS = {spec:spec, rows:got.rows, mode:modes[0]};
   dr.t.textContent = spec.title;
   dr.s.textContent = got.period + (ft ? '  ·  Filter: ' + ft.replace(/\s{2,}/g, ' ') : '') + '  ·  ' + (spec.k === 'P' ? 'Open order lines (ordered, not yet delivered).' : (IX.daily ? 'Daily' : 'Monthly') + ' totals per distributor' + (spec.k === 'C' ? '' : ' and product') + '. Single order lines are not kept in the dashboard.');
@@ -2489,12 +2498,216 @@ function drillCsv(){
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
   } catch(e){}
 }
+/* ---------- download as Excel (.xlsx) and PDF: built inside the page, no outside libraries ---------- */
+/* one plain table from whatever the data window shows now (same rows, same order, same search) */
+function exTable(){
+  if (!DS || !DS.view) return null;
+  var nT = DS.nText, rows, tot, kinds = [], n = DS.view.length, label = 'Total · ' + nf0.format(n) + ' row' + (n === 1 ? '' : 's');
+  var blank = []; for (var i = 1; i < nT; i++) blank.push('');
+  if (DS.bv) {
+    var T = {b:0, o:0, d:0, c:0, bt:0, ot:0, dt:0}; DS.view.forEach(function(e){ BVF.forEach(function(k){ T[k] += e[k]; }); });
+    rows = DS.view.map(function(e){ return e.cells.concat(DS.ncols.map(function(col){ return bvVal(col, e); })); });
+    tot = [label].concat(blank, DS.ncols.map(function(col){ return bvVal(col, T); }));
+    kinds = DS.ncols.map(function(col){ return col.r ? 'r' : 'n'; });
+  } else {
+    var sa = 0, st = 0; DS.view.forEach(function(e){ sa += e.a; st += e.t; });
+    rows = DS.view.map(function(e){ return e.cells.concat([e.a], DS.hasT ? [e.t] : []); });
+    tot = [label].concat(blank, [sa], DS.hasT ? [st] : []);
+    kinds = DS.hasT ? ['n', 'n'] : ['n'];
+  }
+  return {title:DS.spec.title, sub:dr.s.textContent.replace(/\s{2,}/g, '  '), head:DS.cols.slice(), nT:nT, kinds:kinds, rows:rows, tot:tot,
+    fmt:function(ci, v){ if (v == null || (typeof v === 'number' && !isFinite(v))) return '–'; if (typeof v !== 'number') return String(v); var col = DS.bv ? DS.ncols[ci - nT] : null; return col ? bvFmt(col, v) : (ci < nT ? String(v) : nfN.format(v)); },
+    base:(DS.spec.title + ' ' + dr.s.textContent.split('  ·  ')[0]).replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '')};
+}
+function exSave(blob, name){
+  try {
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  } catch(e){}
+}
+/* ----- .xlsx: a small zip written without compression ----- */
+function crc32(u8){
+  var t = crc32.t;
+  if (!t) { t = crc32.t = new Uint32Array(256); for (var n = 0; n < 256; n++) { var c0 = n; for (var k = 0; k < 8; k++) c0 = c0 & 1 ? 0xEDB88320 ^ (c0 >>> 1) : c0 >>> 1; t[n] = c0 >>> 0; } }
+  var c = 0xFFFFFFFF; for (var i = 0; i < u8.length; i++) c = t[(c ^ u8[i]) & 255] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function zipStore(files, mime){
+  /* each file is squeezed with the browser's own deflate when it has one, otherwise stored as it is */
+  var te = new TextEncoder(), pack = function(u8){
+    if (typeof CompressionStream !== 'function') return Promise.resolve(null);
+    try { return new Response(new Blob([u8]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer().then(function(b){ return new Uint8Array(b); }); } catch(e){ return Promise.resolve(null); }
+  };
+  return Promise.all(files.map(function(f){ var raw = te.encode(f.d); return pack(raw).then(function(z){ return {n:f.n, raw:raw, z:z && z.length < raw.length ? z : null}; }); })).then(function(list){ return zipBuild(list, mime); });
+}
+function zipBuild(files, mime){
+  var te = new TextEncoder(), d = new Date(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  var parts = [], cen = [], off = 0, csz = 0;
+  files.forEach(function(f){
+    var nm = te.encode(f.n), data = f.z || f.raw, meth = f.z ? 8 : 0, crc = crc32(f.raw), h = new DataView(new ArrayBuffer(30)), c = new DataView(new ArrayBuffer(46));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, meth, true); h.setUint16(10, tm, true); h.setUint16(12, dt, true);
+    h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, f.raw.length, true); h.setUint16(26, nm.length, true);
+    parts.push(new Uint8Array(h.buffer), nm, data);
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, meth, true); c.setUint16(12, tm, true); c.setUint16(14, dt, true);
+    c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, f.raw.length, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    cen.push(new Uint8Array(c.buffer), nm); csz += 46 + nm.length; off += 30 + nm.length + data.length;
+  });
+  var e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csz, true); e.setUint32(16, off, true);
+  return new Blob(parts.concat(cen, [new Uint8Array(e.buffer)]), {type:mime});
+}
+function xlsxBlob(T){
+  var x = function(v){ return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var L = function(i){ var s = ''; i++; while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = (i - m - 1) / 26; } return s; };
+  var tx = function(ci, ri, v, st){ return '<c r="' + L(ci) + ri + '" t="inlineStr" s="' + st + '"><is><t xml:space="preserve">' + x(v) + '</t></is></c>'; };
+  var nm = function(ci, ri, v, st){ return typeof v === 'number' && isFinite(v) ? '<c r="' + L(ci) + ri + '" s="' + st + '"><v>' + (Math.round(v * 1e6) / 1e6) + '</v></c>' : ''; };
+  var nC = T.head.length, nT = T.nT, rows = [], widths = T.head.map(function(h){ return String(h).length + 2; });
+  rows.push('<row r="1" ht="22" customHeight="1">' + tx(0, 1, T.title, 1) + '</row>');
+  rows.push('<row r="2">' + tx(0, 2, T.sub, 8) + '</row>');
+  rows.push('<row r="3">' + tx(0, 3, 'Samuda Spec-Chem Limited · Growth Hub · data built ' + (SRC.at || '') + ' · downloaded ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC', 8) + '</row>');
+  rows.push('<row r="5" ht="30" customHeight="1">' + T.head.map(function(h, i){ return tx(i, 5, h, 2); }).join('') + '</row>');
+  T.rows.forEach(function(r, k){
+    var ri = 6 + k;
+    rows.push('<row r="' + ri + '">' + r.map(function(v, i){
+      if (typeof v === 'number') return nm(i, ri, v, i < nT ? 0 : (T.kinds[i - nT] === 'r' ? 6 : 3));
+      var s = String(v == null ? '' : v); if (s.length + 2 > widths[i]) widths[i] = Math.min(60, s.length + 2); return v == null ? '' : tx(i, ri, s, 0);
+    }).join('') + '</row>');
+  });
+  var tr = 6 + T.rows.length;
+  rows.push('<row r="' + tr + '">' + T.tot.map(function(v, i){
+    if (typeof v === 'number') return nm(i, tr, v, T.kinds[i - nT] === 'r' ? 7 : 5);
+    return tx(i, tr, v, 4);
+  }).join('') + '</row>');
+  var cols = '<cols>' + widths.map(function(w, i){ return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + Math.max(i >= nT ? 14 : 10, Math.min(60, w)) + '" customWidth="1"/>'; }).join('') + '</cols>';
+  var sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="5" topLeftCell="A6" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>' + cols +
+    '<sheetData>' + rows.join('') + '</sheetData><autoFilter ref="A5:' + L(nC - 1) + (5 + T.rows.length) + '"/><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToHeight="0"/></worksheet>';
+  var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00;[Red]\\-#,##0.00"/></numFmts>' +
+    '<fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="15"/><name val="Calibri"/></font><font><sz val="10"/><color rgb="FF6B675F"/><name val="Calibri"/></font></fonts>' +
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEEECE7"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FF9A958C"/></bottom><diagonal/></border><border><left/><right/><top style="thin"><color rgb="FF9A958C"/></top><bottom/><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="9"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
+    '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="0" borderId="2" xfId="0" applyFont="1" applyBorder="1"/>' +
+    '<xf numFmtId="164" fontId="1" fillId="0" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/>' +
+    '<xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="10" fontId="1" fillId="0" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/>' +
+    '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var NS = 'http://schemas.openxmlformats.org/', head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  return zipStore([
+    {n:'[Content_Types].xml', d:head + '<Types xmlns="' + NS + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+    {n:'_rels/.rels', d:head + '<Relationships xmlns="' + NS + 'package/2006/relationships"><Relationship Id="rId1" Type="' + NS + 'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {n:'xl/workbook.xml', d:head + '<workbook xmlns="' + NS + 'spreadsheetml/2006/main" xmlns:r="' + NS + 'officeDocument/2006/relationships"><sheets><sheet name="Data" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+    {n:'xl/_rels/workbook.xml.rels', d:head + '<Relationships xmlns="' + NS + 'package/2006/relationships"><Relationship Id="rId1" Type="' + NS + 'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + NS + 'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {n:'xl/styles.xml', d:styles},
+    {n:'xl/worksheets/sheet1.xml', d:sheet}
+  ], 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+/* ----- PDF: A4 landscape, standard Helvetica, table split over as many pages as needed ----- */
+var HW = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+var PDFMAX = 3000;
+function pdfChars(s){
+  var CP = {'–':0x96, '—':0x97, '‘':0x91, '’':0x92, '“':0x93, '”':0x94, '•':0x95, '…':0x85, '€':0x80}, o = '';
+  s = String(s == null ? '' : s).replace(/\(৳\)/g, '(Tk)').replace(/৳/g, 'Tk').replace(/[−‐‑]/g, '-').replace(/[   ]/g, ' ');
+  for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); if (CP[s[i]]) c = CP[s[i]]; else if (c < 32) c = 32; else if (c > 126 && c < 160) c = 63; else if (c > 255) c = 63; o += String.fromCharCode(c); }
+  return o;
+}
+function pdfW(s, fs, bold){ var w = 0; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); w += c >= 32 && c <= 126 ? HW[c - 32] : 556; } return w / 1000 * fs * (bold ? 1.06 : 1); }
+function pdfFit(s, w, fs, bold){ if (pdfW(s, fs, bold) <= w) return s; while (s.length > 1 && pdfW(s + '..', fs, bold) > w) s = s.slice(0, -1); return s + '..'; }
+function pdfWrap(s, w, fs, bold, max){
+  var words = s.split(' '), lines = [], cur = '';
+  words.forEach(function(wd){ var t = cur ? cur + ' ' + wd : wd; if (cur && pdfW(t, fs, bold) > w) { lines.push(cur); cur = wd; } else cur = t; });
+  if (cur) lines.push(cur);
+  if (lines.length > max) { lines = lines.slice(0, max); lines[max - 1] = pdfFit(lines[max - 1] + '..', w, fs, bold); }
+  return lines;
+}
+function pdfBlob(T){
+  var PW = 842, PH = 595, M = 36, AV = PW - 2 * M, fs = 8, nT = T.nT, nC = T.head.length;
+  var cut = T.rows.length > PDFMAX, rows = cut ? T.rows.slice(0, PDFMAX) : T.rows;
+  var cell = function(ri, ci){ var v = ri < 0 ? T.tot[ci] : rows[ri][ci]; return pdfChars(ci < nT ? (typeof v === 'number' ? (v % 1 === 0 ? String(v) : nfN.format(v)) : v) : T.fmt(ci, v)); };
+  var heads = T.head.map(pdfChars), W;
+  for (var pass = 0; pass < 2; pass++) {                      // second pass: smaller type when the columns still do not fit
+    W = heads.map(function(h, ci){
+      var m = Math.min(pdfW(h, fs, true) * .62 + 14, 80), n = Math.min(rows.length, 400);
+      for (var r = 0; r < n; r++) m = Math.max(m, pdfW(cell(r, ci), fs, false) + 10);
+      return Math.min(ci < nT ? 190 : 120, Math.max(ci < nT ? 44 : 52, m, pdfW(cell(-1, ci), fs, true) * (ci < nT ? .3 : 1) + 10));
+    });
+    var sum = W.reduce(function(a, b){ return a + b; }, 0);
+    if (sum <= AV) { W = W.map(function(w){ return w * (AV / sum > 1.25 ? 1.25 : AV / sum); }); break; }
+    var tsum = 0, nsum = 0; W.forEach(function(w, i){ if (i < nT) tsum += w; else nsum += w; });
+    var room = AV - nsum, minT = 38 * nT;
+    if (room >= minT) { var f = room / tsum; W = W.map(function(w, i){ return i < nT ? Math.max(38, w * f) : w; }); sum = W.reduce(function(a, b){ return a + b; }, 0); if (sum <= AV + .5) break; }
+    if (pass === 0) fs = 6.5; else { var s2 = W.reduce(function(a, b){ return a + b; }, 0); W = W.map(function(w){ return w * AV / s2; }); }
+  }
+  var X = [], x0 = M; W.forEach(function(w){ X.push(x0); x0 += w; });
+  var pages = [], P = null, y = 0, RH = fs + 7, pad = 4;
+  var addText = function(x, yy, s, size, bold, gray){ P.push('BT /F' + (bold ? 2 : 1) + ' ' + size + ' Tf ' + (gray == null ? 0.1 : gray) + ' g ' + x.toFixed(2) + ' ' + yy.toFixed(2) + ' Td (' + s.replace(/([\\()])/g, '\\$1') + ') Tj ET'); };
+  var line = function(xa, ya, xb, yb, g, w){ P.push(g + ' G ' + w + ' w ' + xa.toFixed(2) + ' ' + ya.toFixed(2) + ' m ' + xb.toFixed(2) + ' ' + yb.toFixed(2) + ' l S'); };
+  var newPage = function(first){
+    P = []; pages.push(P); y = PH - M;
+    if (first) {
+      addText(M, y - 14, pdfFit(pdfChars(T.title), AV, 15, true), 15, true); y -= 22;
+      pdfWrap(pdfChars(T.sub), AV, 8.5, false, 3).forEach(function(l){ addText(M, y - 8, l, 8.5, false, .38); y -= 11; });
+      y -= 8;
+    } else { addText(M, y - 9, pdfFit(pdfChars(T.title) + ' (continued)', AV, 9, true), 9, true, .3); y -= 20; }
+    var hl = heads.map(function(h, ci){ return pdfWrap(h, W[ci] - 2 * pad, fs, true, 3); }), hn = Math.max.apply(null, hl.map(function(a){ return a.length; })), hh = hn * (fs + 2) + 8;
+    P.push('0.93 0.92 0.9 rg ' + M + ' ' + (y - hh).toFixed(2) + ' ' + AV.toFixed(2) + ' ' + hh.toFixed(2) + ' re f');
+    hl.forEach(function(ls, ci){ ls.forEach(function(l, k){ var yy = y - 6 - fs - k * (fs + 2) - (hn - ls.length) * (fs + 2); addText(ci < nT ? X[ci] + pad : X[ci] + W[ci] - pad - pdfW(l, fs, true), yy, l, fs, true); }); });
+    y -= hh; line(M, y, M + AV, y, 0.55, 0.7);
+  };
+  var drawRow = function(ri, bold){
+    for (var ci = 0; ci < nC; ci++) {
+      var s = cell(ri, ci), av = W[ci] - 2 * pad; s = pdfFit(s, av, fs, bold);
+      var yy = y - RH + 5, num = ci >= nT || (ri >= 0 && typeof rows[ri][ci] === 'number');
+      if (ri < 0 && ci === 0 && nT > 1) { var span = X[nT - 1] + W[nT - 1] - X[0] - 2 * pad; s = pdfFit(cell(-1, 0), span, fs, true); }
+      if (ri < 0 && ci > 0 && ci < nT) continue;
+      addText(num ? X[ci] + W[ci] - pad - pdfW(s, fs, bold) : X[ci] + pad, yy, s, fs, bold);
+    }
+  };
+  newPage(true);
+  var limit = M + 24;
+  rows.forEach(function(r, ri){
+    if (y - RH < limit) newPage(false);
+    drawRow(ri, false); y -= RH; line(M, y, M + AV, y, 0.88, 0.4);
+  });
+  if (y - RH - 14 < limit) newPage(false);
+  line(M, y, M + AV, y, 0.4, 0.8); drawRow(-1, true); y -= RH; line(M, y, M + AV, y, 0.4, 0.8);
+  if (cut) { addText(M, y - 14, pdfChars('Only the first ' + nf0.format(PDFMAX) + ' of ' + nf0.format(T.rows.length) + ' rows are shown here. Use the Excel download for all rows.'), 8, false, .38); }
+  var foot = pdfChars('Samuda Spec-Chem Limited · Growth Hub · data built ' + (SRC.at || '')), n = pages.length;
+  pages.forEach(function(pg, i){
+    P = pg; addText(M, M - 6, foot, 7.5, false, .45);
+    var t = 'Page ' + (i + 1) + ' of ' + n; addText(PW - M - pdfW(t, 7.5, false), M - 6, t, 7.5, false, .45);
+  });
+  var objs = [], add = function(s){ objs.push(s); return objs.length; };
+  add('<< /Type /Catalog /Pages 2 0 R >>');
+  add('<< /Type /Pages /Kids [' + pages.map(function(p, i){ return (5 + i * 2) + ' 0 R'; }).join(' ') + '] /Count ' + n + ' >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  pages.forEach(function(pg, i){
+    var body = pg.join('\n');
+    add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + (6 + i * 2) + ' 0 R >>');
+    add('<< /Length ' + body.length + ' >>\nstream\n' + body + '\nendstream');
+  });
+  var out = '%PDF-1.4\n%âãÏÓ\n', offs = [];
+  objs.forEach(function(o, i){ offs.push(out.length); out += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+  var xr = out.length; out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n';
+  offs.forEach(function(o){ out += ('0000000000' + o).slice(-10) + ' 00000 n \n'; });
+  out += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R /Info << /Title (' + pdfChars(T.title).replace(/([\\()])/g, '\\$1') + ') /Producer (Growth Hub) >> >>\nstartxref\n' + xr + '\n%%EOF';
+  var u = new Uint8Array(out.length); for (var i = 0; i < out.length; i++) u[i] = out.charCodeAt(i) & 255;
+  return new Blob([u], {type:'application/pdf'});
+}
+function drillXlsx(){ var T = exTable(); if (T) xlsxBlob(T).then(function(b){ exSave(b, T.base + '.xlsx'); }); }
+function drillPdf(){ var T = exTable(); if (T) exSave(pdfBlob(T), T.base + '.pdf'); }
 $('#drx').addEventListener('click', closeDrill);
 dr.ov.addEventListener('mousedown', function(e){ if (e.target === dr.ov) closeDrill(); });
 dr.m.addEventListener('change', function(){ DS.mode = dr.m.value; drillBuild(); });
 dr.q.addEventListener('input', function(){ drillShow(true); });
 dr.more.addEventListener('click', function(){ DS.shown += 300; drillShow(false); });
 dr.csv.addEventListener('click', drillCsv);
+$('#drXls').addEventListener('click', drillXlsx);
+$('#drPdf').addEventListener('click', drillPdf);
 dr.w.addEventListener('click', function(e){ var th = e.target.closest('th'); if (!th) return; var c = +th.dataset.c; DS.sort = {c:c, d:DS.sort.c === c ? -DS.sort.d : (c >= DS.nText || c === DS.numcol ? -1 : 1)}; drillShow(true); });
 function wireDrill(key){
   if (!DATA) return;
@@ -2619,23 +2832,110 @@ var rz, lastW = window.innerWidth; window.addEventListener('resize', function(){
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ var b = $('.mi[aria-current]', menu); if (b) slidePill(b, false); });
 /* ---------- extras: jump palette, theme, keys ---------- */
 var PAL = [['overview', 'Overview', 'Order, delivery, collection, volume'], ['budget', 'Budget vs actual', 'Achievement against the sales budget'], ['order', 'Order', 'Sales order value'], ['delivery', 'Delivery', 'Delivery value'], ['collection', 'Collection', 'Primary sales collection'], ['units', 'Business units', 'Adhesive, Thinner, DOP'], ['regions', 'Regions', 'Region and channel'], ['products', 'Products', 'Top SKUs, drivers, decliners'], ['pending', 'Pending delivery', 'Ordered, not delivered'], ['update-data', 'Update data', 'GitHub data.json']], palItems = [], palSel = 0;
+/* search: views, distributors (name, code, region, zone/area, BU, base), products (code, name, group, category), regions, zones,
+   business units, bases, categories and open order numbers. Several words narrow the result (every word must match). */
+var PALG = {view:'Views', dist:'Distributors', prod:'Products', reg:'Regions', ter:'Zones and areas', bu:'Business units', base:'Bases', cat:'Product categories', ord:'Open orders'};
+var PALN = {view:99, dist:6, prod:6, reg:4, ter:5, bu:4, base:4, cat:4, ord:6};
+function palIndex(){
+  if (!IX) return [];
+  if (IX.pal) return IX.pal;
+  var R = IX.R, out = [], cnt = {reg:{}, ter:{}, bu:{}, base:{}}, add = function(t, a, b, f, go, code){ out.push({t:t, a:a, b:b, f:f.map(function(x){ return String(x == null ? '' : x).toLowerCase(); }), go:go, code:code ? String(code).toLowerCase() : ''}); };
+  R.cust.forEach(function(c, i){
+    if (!c[6] || !IX.cHas[i]) return;
+    var rg = regName(c[3]);
+    add('dist', c[1], [c[0], c[2], rg, c[4]].filter(Boolean).join(' · '), [c[1], c[0], c[2], rg, c[4], c[7], c[5]], {dist:c[0]}, c[0]);
+    [['reg', rg], ['ter', c[4]], ['bu', c[2]], ['base', c[7]]].forEach(function(x){ if (x[1]) cnt[x[0]][x[1]] = (cnt[x[0]][x[1]] || 0) + 1; });
+  });
+  var lab = {reg:'Region', ter:'Zone / area', bu:'Business unit', base:'Base'}, key = {reg:'reg', ter:'ter', bu:'bu', base:'base'};
+  Object.keys(cnt).forEach(function(t){
+    Object.keys(cnt[t]).sort().forEach(function(v){ var fl = {}; fl[key[t]] = v; add(t, v + (t === 'bu' ? ' BU' : (t === 'base' ? ' base' : '')), lab[t] + ' · ' + cnt[t][v] + ' distributors', [v, lab[t], t === 'ter' ? 'zone' : ''], fl); });
+  });
+  (IX.seg || []).forEach(function(g){ if (!cnt.bu[g]) add('bu', g, 'Product line', [g, 'business unit'], {bu:g}); });
+  var cats = {};
+  R.sku.forEach(function(x, i){
+    if (!x[2]) return;
+    add('prod', x[1], [x[0], x[4], x[2]].filter(Boolean).join(' · '), [x[1], x[0], x[3], x[4], x[2]], {sku:i, name:x[1]}, x[0]);
+    if (x[4]) cats[x[4]] = (cats[x[4]] || 0) + 1;
+  });
+  Object.keys(cats).sort().forEach(function(v){ add('cat', v, 'Product category · ' + cats[v] + ' products', [v, 'category'], {cat:v}); });
+  var o = {};
+  (R.P || []).forEach(function(l){
+    var ref = typeof l[2] === 'string' ? l[2] : '#' + (l[2] + 1), e = o[ref] || (o[ref] = {ref:ref, c:l[0], n:0, age:0});
+    e.n++; e.age = Math.max(e.age, l[3] || 0);
+  });
+  Object.keys(o).forEach(function(ref){
+    var e = o[ref], c = R.cust[e.c];
+    add('ord', 'Order ' + ref, [c ? c[1] : '', e.n + (e.n === 1 ? ' line' : ' lines'), e.age + ' days open'].filter(Boolean).join(' · '), [ref, c ? c[1] : '', c ? c[0] : ''], {ord:ref}, ref);
+  });
+  return (IX.pal = out);
+}
+function palScore(e, tk){
+  var sc = 0, idn = e.t === 'dist' || e.t === 'prod' || e.t === 'view' ? 2 : 1;      // the first fields (name, code) identify an item; the others only describe it
+  for (var i = 0; i < tk.length; i++) {
+    var t = tk[i], hit = -1;
+    for (var j = 0; j < e.f.length; j++) { var k = e.f[j].indexOf(t); if (k > -1 && (hit < 0 || k < hit)) hit = k; if (e.f[j] === t && j < idn) sc += 60; else if (k === 0) sc += 20; }
+    if (hit < 0) return -1;
+    sc += hit === 0 ? 10 : 2;
+  }
+  if (e.code && tk.length === 1 && e.code === tk[0]) sc += 100;
+  if (tk.length && e.f.slice(0, idn).indexOf(tk.join(' ')) > -1) sc += 80;                 // the whole text is exactly one of its fields
+  return sc;
+}
+function palMark(txt, tk){
+  txt = String(txt == null ? '' : txt); if (!tk.length) return esc(txt);
+  var re = new RegExp('(' + tk.map(function(x){ return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'ig');
+  return txt.split(re).map(function(p, i){ return i % 2 ? '<mark>' + esc(p) + '</mark>' : esc(p); }).join('');
+}
+function palApply(f){
+  if (f.sku != null) { var i = f.sku; return openDrill({k:'O', all:true, title:'Order · ' + f.name, pred:function(c, s){ return s === i; }}); }
+  if (f.ord) { var r = f.ord; return openDrill({k:'P', all:true, title:'Open order ' + r, ordPred:function(x){ return (typeof x === 'string' ? x : '#' + (x + 1)) === r; }}); }
+  if (f.cat) F.cat = f.cat;
+  else { F.bu = F.reg = F.ter = F.base = F.dist = ''; Object.keys(f).forEach(function(k){ F[k] = f[k]; }); }
+  F.day = '';
+  applyFilters(); toast('Filter: ' + filterText().replace(/\s{2,}/g, ' '));
+}
 function fillPal(q){
-  q = (q || '').toLowerCase(); palSel = 0;
-  palItems = PAL.filter(function(p){ return (p[1] + ' ' + p[2]).toLowerCase().indexOf(q) > -1; });
-  pall.innerHTML = palItems.map(function(p, i){ return '<li data-k="' + p[0] + '" aria-selected="' + (i === 0) + '">' + p[1] + '<small>' + p[2] + '</small></li>'; }).join('') || '<li>No match</li>';
+  var tk = String(q || '').toLowerCase().split(/\s+/).filter(Boolean), rows = [], html = '';
+  palSel = 0; palItems = [];
+  var groups = {};
+  PAL.forEach(function(p){ var e = {t:'view', a:p[1], b:p[2], go:p[0], f:[p[1].toLowerCase(), p[2].toLowerCase()]}, s = tk.length ? palScore(e, tk) : 0; if (s >= 0) (groups.view = groups.view || []).push({e:e, s:s}); });
+  if (tk.length) palIndex().forEach(function(e){ var s = palScore(e, tk); if (s >= 0) (groups[e.t] = groups[e.t] || []).push({e:e, s:s}); });
+  Object.keys(groups).forEach(function(t){ if (tk.length) groups[t] = groups[t].sort(function(x, y){ return y.s - x.s || x.e.a.localeCompare(y.e.a); }); });
+  var order = ['view', 'dist', 'prod', 'ord', 'reg', 'ter', 'bu', 'base', 'cat'].filter(function(t){ return groups[t] && groups[t].length; });
+  if (tk.length) order.sort(function(x, y){ return groups[y][0].s - groups[x][0].s || 0; });      // the kind of result that matches best comes first (stable)
+  order.forEach(function(t){
+    var g = groups[t];
+    var lim = PALN[t], list = g.slice(0, lim);
+    html += '<li class="gh" role="presentation">' + PALG[t] + (g.length > lim ? ' <em>' + g.length + ' found, showing ' + lim + '</em>' : '') + '</li>';
+    list.forEach(function(x){
+      var e = x.e, i = palItems.length; palItems.push(e);
+      html += '<li data-i="' + i + '" aria-selected="' + (i === 0) + '"><span class="pm">' + palMark(e.a, tk) + '</span><small>' + palMark(e.b || '', tk) + '</small></li>';
+    });
+  });
+  pall.innerHTML = html || '<li class="gh" role="presentation">No match for “' + esc(q) + '”. Try a distributor name, product code, region, zone or order number.</li>';
+  if (!tk.length) pall.insertAdjacentHTML('beforeend', '<li class="gh" role="presentation">Type to search distributors, product codes, regions, zones, business units, categories or open order numbers</li>');
 }
 function openPal(){ ovP.classList.add('on'); palq.value = ''; fillPal(''); setTimeout(function(){ palq.focus(); }, 60); }
 function closePal(){ ovP.classList.remove('on'); }
-function goPal(k){ closePal(); if (k) location.hash = k; }
+function goPal(it){
+  closePal(); if (!it) return;
+  if (it.t === 'view') { location.hash = it.go; return; }
+  palApply(it.go);
+}
+function palMove(n){
+  palSel = n; var els = $$('li[data-i]', pall);
+  els.forEach(function(li, i){ li.setAttribute('aria-selected', i === n); });
+  if (els[n]) els[n].scrollIntoView({block:'nearest'});
+}
 palq.addEventListener('input', function(){ fillPal(palq.value); });
 palq.addEventListener('keydown', function(e){
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     e.preventDefault(); if (!palItems.length) return;
-    palSel = (palSel + (e.key === 'ArrowDown' ? 1 : palItems.length - 1)) % palItems.length;
-    $$('li', pall).forEach(function(li, i){ li.setAttribute('aria-selected', i === palSel); });
-  } else if (e.key === 'Enter') { e.preventDefault(); if (palItems[palSel]) goPal(palItems[palSel][0]); }
+    palMove((palSel + (e.key === 'ArrowDown' ? 1 : palItems.length - 1)) % palItems.length);
+  } else if (e.key === 'Enter') { e.preventDefault(); if (palItems[palSel]) goPal(palItems[palSel]); }
 });
-pall.addEventListener('click', function(e){ var li = e.target.closest('li[data-k]'); if (li) goPal(li.dataset.k); });
+pall.addEventListener('click', function(e){ var li = e.target.closest('li[data-i]'); if (li) goPal(palItems[+li.dataset.i]); });
+pall.addEventListener('mousemove', function(e){ var li = e.target.closest('li[data-i]'); if (li && +li.dataset.i !== palSel) palMove(+li.dataset.i); });
 ovP.addEventListener('mousedown', function(e){ if (e.target === ovP) closePal(); });
 ovU.addEventListener('mousedown', function(e){ if (e.target === ovU) closeUpd(); });
 document.addEventListener('keydown', function(e){
